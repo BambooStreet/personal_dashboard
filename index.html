@@ -19,9 +19,8 @@ function save(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; }
   catch { return false; }
 }
-// 첫 화면이 깜빡이지 않도록 그리기 전에 테마와 사이드바 상태를 정한다
+// 첫 화면이 깜빡이지 않도록 그리기 전에 테마를 정한다
 document.documentElement.dataset.theme = load('theme', 'light');
-document.documentElement.dataset.side = innerWidth >= 1200 && load('sidebar') !== 'closed' ? 'docked' : 'rail';
 </script>
 <style>
 /* 화면 너비별 기준. 열 수와 간격은 스크립트도 여기서 읽는다 */
@@ -35,12 +34,9 @@ document.documentElement.dataset.side = innerWidth >= 1200 && load('sidebar') !=
 :root[data-theme=dark] { color-scheme: dark; }
 @media (min-width: 600px) { :root { --gap: 14px; --edge: 24px; --reserve: 24px; --top: 24px; } }
 @media (min-width: 900px) { :root { --cols: 3; --reserve: 72px; } }
-@media (min-width: 1200px) {
-  :root { --cols: 4; --side-w: 310px; --top: 56px; }
-  :root[data-side=docked] { --cols: 3; --reserve: calc(var(--side-w) + 48px); }
-}
+@media (min-width: 1200px) { :root { --cols: 4; --side-w: 310px; } }
 @media (min-width: 1366px) { :root { --side-w: 340px; } }
-@media (min-width: 1600px) { :root { --cols: 5; --side-w: 360px; } :root[data-side=docked] { --cols: 4; } }
+@media (min-width: 1600px) { :root { --cols: 5; --side-w: 360px; } }
 @media (min-width: 1920px) { :root { --side-w: 380px; } }
 
 * { box-sizing: border-box; margin: 0; }
@@ -114,18 +110,14 @@ main { padding: var(--top) var(--reserve) 36px var(--edge); }
 .bar i { height: 5px; margin-left: 33px; border: solid; border-width: 1px 0; }
 .bar i:last-child { margin: 0 14px 0 0; }
 
-/* 사이드바: data-mode는 배치(docked | all | 위젯 하나), 보임 여부는 data-side와 data-open이 정한다 */
-#side { position: fixed; z-index: 4; top: 42px; right: 0; bottom: 0; width: calc(var(--side-w) + 32px); padding: 56px 24px 24px 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s; }
+/* 사이드바: 배경 없이 위젯만 피드 위에 띄운다. 빈 곳의 클릭은 피드로 간다. data-mode는 배치(all | 위젯 하나), data-open은 보임 여부 */
+#side { position: fixed; z-index: 4; top: 42px; right: 0; bottom: 0; width: calc(var(--side-w) + 32px); padding: 44px 16px 24px; overflow: hidden auto; pointer-events: none; overscroll-behavior: contain; scrollbar-width: thin; transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s; }
+#side .win { pointer-events: auto; }
 #side .win + .win { margin-top: 16px; }
-:root:not([data-side=docked]) #side:not([data-open]) { visibility: hidden; opacity: 0; transform: translateX(12px); transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s 180ms; }
-#side[data-mode=docked] { transition-duration: 280ms, 280ms, 0s; }
-:root:not([data-side=docked]) #side[data-mode=docked] { transform: translateX(100%); transition-duration: 280ms, 280ms, 0s; transition-delay: 0s, 0s, 280ms; }
-#side[data-mode=all] { background: var(--desk-bg); border-left: 1.5px solid var(--desk-border); }
+#side:not([data-open]) { visibility: hidden; opacity: 0; transform: translateX(12px); transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s 180ms; }
 #side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) { top: 50px; right: 56px; bottom: auto; max-height: calc(100dvh - 62px); width: calc(var(--side-w) + 8px); padding: 4px 4px 8px; }
 #side[data-mode=todo] .win:not(#todo), #side[data-mode=upcoming] .win:not(#up), #side[data-mode=memo] .win:not(#note) { display: none; }
-#side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) :is(#fold) { display: none; }
 #side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) .win { margin-top: 0; }
-#fold { position: absolute; top: 20px; right: 24px; }
 .cat { position: absolute; z-index: 1; top: -36px; right: 34px; pointer-events: none; }
 
 #rail { position: fixed; z-index: 5; top: 42px; right: 0; bottom: 0; width: 48px; padding-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; border-left: 1.5px solid var(--desk-border); background: var(--desk-bg); transition: opacity 280ms var(--ease), transform 280ms var(--ease), visibility 0s; }
@@ -202,9 +194,9 @@ dialog .bar i { margin-left: 46px; }
 
 @media (min-width: 900px) {
   #side[data-mode=all] { right: 48px; }
-  :root:not([data-side=docked]) #side .cat { display: none; }
+  #side:not([data-mode=all]) .cat { display: none; }
+  :root:has(#side[data-mode=all][data-open]) .face { visibility: hidden; } /* 고양이는 한 마리 */
 }
-:root[data-side=docked] #rail { visibility: hidden; opacity: 0; transform: translateX(100%); transition-delay: 0s, 0s, 280ms; }
 @media (max-width: 899px) {
   #rail { display: none; }
   #openSide { display: inline-flex; }
@@ -219,7 +211,7 @@ dialog .bar i { margin-left: 46px; }
   .dot { right: calc(50% - 16px); top: 5px; }
   #side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) { inset: auto 8px 64px; width: auto; max-height: calc(100dvh - 114px); }
   #side[data-mode=todo] { padding-top: 40px; }
-  :root:not([data-side=docked]) #side:not([data-open]) { transform: translateY(12px); }
+  #side:not([data-open]) { transform: translateY(12px); }
   .read { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 0; }
   .read > :is(img, video) { max-height: 32dvh; margin-bottom: 0; }
 }
@@ -260,8 +252,7 @@ dialog .bar i { margin-left: 46px; }
   <span class="face wide"><img src="assets/cat.png" alt=""></span>
 </nav>
 
-<aside id="side" data-mode="docked" aria-label="사이드바">
-  <button id="fold" class="tool" aria-label="사이드바 접기" data-tip="사이드바 접기"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+<aside id="side" data-mode="all" aria-label="사이드바">
   <section class="win" id="todo">
     <img class="cat" src="assets/cat.png" width="96" height="45" alt="">
     <h2 class="bar"><i></i>TO-DO<i></i></h2>
@@ -393,7 +384,7 @@ const cards = FEED.map(item => {
 $('feed').append(...cards.map(c => c.node));
 
 let lastLayout;
-function layout(moving) {
+function layout() {
   const css = getComputedStyle(root);
   const cols = Number(css.getPropertyValue('--cols')), gap = parseFloat(css.getPropertyValue('--gap'));
   const width = ($('feed').clientWidth - gap * (cols - 1)) / cols;
@@ -406,46 +397,24 @@ function layout(moving) {
 
   const bottoms = Array(cols).fill(0);
   for (const { node, ratio } of cards) {
-    node.getAnimations().forEach(a => a.cancel());
     const col = bottoms.indexOf(Math.min(...bottoms)), height = Math.round(width * ratio);
     Object.assign(node.style, { left: `${col * (width + gap)}px`, top: `${bottoms[col]}px`, width: `${width}px`, height: `${height}px` });
     bottoms[col] += height + gap;
   }
   $('feed').style.height = `${Math.max(...bottoms) - gap}px`;
   if (held >= 0) scrollBy({ top: cards[held].node.getBoundingClientRect().top - before[held].top, behavior: 'instant' });
-  if (!moving) return;
-  // shortcut: 모든 카드의 크기를 직접 애니메이션한다, 카드가 수백 장이 되면 화면 안의 카드만 움직이게 바꾼다
-  const box = $('feed').getBoundingClientRect();
-  cards.forEach(({ node }, i) => {
-    const r = before[i];
-    animate(node, [{ left: `${r.left - box.left}px`, top: `${r.top - box.top}px`, width: `${r.width}px`, height: `${r.height}px` }, {}], 280);
-  });
 }
 
-// 사이드바. preference는 사용자가 직접 고른 상태만 담고, 창이 좁아져 접힐 때는 바꾸지 않는다
-const wide = matchMedia('(min-width: 1200px)');
-let preference = load('sidebar', 'open');
+// 사이드바. 늘 접힌 채로 시작하고, 열려도 피드의 배치는 그대로다
 let overlay = null; // null | 'all' | 'todo' | 'upcoming' | 'memo'
-function syncSide(moving) {
-  const docked = wide.matches && preference !== 'closed';
-  if (docked) overlay = null;
-  const fromOverlay = docked && $('side').hasAttribute('data-open');
-  if (docked || overlay) $('side').dataset.mode = docked ? 'docked' : overlay;
-  $('side').toggleAttribute('data-open', Boolean(overlay));
-  root.dataset.side = docked ? 'docked' : 'rail';
-  for (const button of document.querySelectorAll('[data-show]')) button.ariaExpanded = String(overlay === button.dataset.show);
-  $('openSide').ariaExpanded = String(overlay === 'all');
-  if (fromOverlay) animate($('side'), [{ opacity: 0, transform: 'translateX(60px)' }, {}], 280);
-  layout(moving);
-}
-function setPreference(value) {
-  preference = value;
-  save('sidebar', value);
-  syncSide(true);
-}
 function show(name) {
   overlay = overlay === name ? null : name;
-  syncSide();
+  if (overlay) $('side').dataset.mode = overlay;
+  $('side').toggleAttribute('data-open', Boolean(overlay));
+  for (const button of document.querySelectorAll('[data-show]')) button.ariaExpanded = String(overlay === button.dataset.show);
+  $('openSide').ariaExpanded = String(overlay === 'all');
+  if (overlay === 'all' && !still.matches) ['todo', 'up', 'note'].forEach((id, i) => // 위에서부터 하나씩
+    $(id).animate([{ opacity: 0, transform: 'translateX(100%)' }, {}], { duration: 320, delay: i * 90, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }));
 }
 function closeOverlay() {
   const opener = innerWidth >= 600 && innerWidth < 900 ? $('openSide') : document.querySelector(`[data-show="${overlay}"]`);
@@ -453,22 +422,12 @@ function closeOverlay() {
   show(null);
   if (hadFocus) opener.focus();
 }
-document.querySelectorAll('[data-show]').forEach(button => {
-  button.onclick = () => {
-    if (button.dataset.show === 'all' && wide.matches) { setPreference('open'); $('fold').focus(); }
-    else show(button.dataset.show);
-  };
-});
+document.querySelectorAll('[data-show]').forEach(button => { button.onclick = () => show(button.dataset.show); });
 $('openSide').onclick = () => show('all');
-$('fold').onclick = () => {
-  if (overlay) return closeOverlay();
-  setPreference('closed');
-  document.querySelector('[data-show=all]').focus();
-};
-wide.onchange = () => { overlay = null; syncSide(); };
 new ResizeObserver(() => layout()).observe($('feed'));
 addEventListener('resize', () => layout()); // 피드 너비는 같고 열 수만 바뀌는 구간이 있다
-syncSide();
+show(null);
+layout();
 
 // 바깥 클릭은 임시 창만 닫고 아래 카드로 전달하지 않는다. 글자를 드래그하다 밖에서 놓은 경우는 제외
 let pressed;
