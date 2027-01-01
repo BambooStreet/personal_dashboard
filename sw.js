@@ -14,13 +14,14 @@ addEventListener('activate', e => e.waitUntil(clients.claim()));
 addEventListener('fetch', e => {
   const { request } = e, { href, hostname } = new URL(request.url);
   const font = hostname === 'fonts.googleapis.com' || hostname === 'fonts.gstatic.com';
-  if (request.method === 'GET' && (font || href.startsWith(registration.scope))) e.respondWith(answer(e));
+  if (request.method === 'GET' && (font || href.startsWith(registration.scope))) e.respondWith(answer(e, font));
 });
 
-async function answer(e) {
+async function answer(e, font) {
   const { request } = e, cache = await caches.open(CACHE);
   try {
-    const response = await fetch(request);
+    // GitHub Pages가 10분간 저장하게 하므로, 배포 직후 새 파일과 옛 파일이 섞이지 않게 매번 확인한다
+    const response = await fetch(request, font ? {} : { cache: 'no-cache' });
     if (response.status === 200) e.waitUntil(cache.put(request, response.clone()));
     return response;
   } catch {
