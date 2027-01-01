@@ -1,0 +1,15 @@
+:root {
+ --desk-bg:#fff6e9; --desk-panel:#fff6e9; --desk-ink:#2e201c;
+ --desk-border:#2e201c; --desk-olive:#71732a; --desk-event:#b95113;
+ --desk-paper:#fff1c5; --desk-rule:#d6c7b6; --desk-paper-rule:#cebc99;
+ --desk-shadow:3px 4px 0 #2e201c; --desk-radius:7px;
+ --desk-ui:"Noto Sans KR",sans-serif; --desk-title:"Courier Prime",monospace;
+ --desk-overlay:linear-gradient(to bottom,transparent,rgba(0,0,0,.79));
+}
+/* Proposed dark palette. Preserve photo brightness and white captions. */
+[data-theme="dark"] {
+ --desk-bg:#1c1918; --desk-panel:#2b2623; --desk-ink:#fff2dd;
+ --desk-border:#a58d77; --desk-olive:#c8ce83; --desk-event:#ef902f;
+ --desk-paper:#514025; --desk-rule:#766354; --desk-paper-rule:#907452;
+ --desk-shadow:3px 4px 0 rgba(0,0,0,.7);
+}
