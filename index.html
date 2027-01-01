@@ -167,9 +167,9 @@ main { padding: var(--top) var(--reserve) 36px var(--edge); }
 #side .win { pointer-events: auto; }
 #side .win + .win { margin-top: 16px; }
 #side:not([data-open]) { visibility: hidden; opacity: 0; transform: translateX(12px); transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s 180ms; }
-#side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) { top: 50px; right: 56px; bottom: auto; max-height: calc(100dvh - 62px); width: calc(var(--side-w) + 8px); padding: 4px 4px 8px; }
-#side[data-mode=todo] .win:not(#todo), #side[data-mode=upcoming] .win:not(#up), #side[data-mode=memo] .win:not(#note) { display: none; }
-#side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) .win { margin-top: 0; }
+#side:not([data-mode=all]) { top: 50px; right: 56px; bottom: auto; max-height: calc(100dvh - 62px); width: calc(var(--side-w) + 8px); padding: 4px 4px 8px; }
+#side[data-mode=todo] .win:not(#todo), #side[data-mode=upcoming] .win:not(#up), #side[data-mode=memo] .win:not(#note), #side[data-mode=marks] .win:not(#marks) { display: none; }
+#side:not([data-mode=all]) .win { margin-top: 0; }
 .cat { position: absolute; z-index: 1; top: -36px; right: 34px; pointer-events: none; }
 
 #rail { position: fixed; z-index: 5; top: 42px; right: 0; bottom: 0; width: 48px; padding-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; border-left: 1.5px solid var(--desk-border); background: var(--desk-bg); transition: opacity 280ms var(--ease), transform 280ms var(--ease), visibility 0s; }
@@ -223,6 +223,34 @@ li:hover .del, .del:focus-visible { opacity: 1; }
 #memoSave:active { transform: translateY(1px); }
 .memo output { position: absolute; top: 8px; right: 44px; font-size: 11px; }
 
+/* 북마크: 전체 사이드바에서는 최근 3개, 따로 열면(data-mode=marks) 검색이 있는 전체 목록 */
+#marks { padding-bottom: 2px; }
+#marks .bar i:last-child { margin-right: 42px; }
+#fold { position: absolute; z-index: 1; top: 3px; right: 10px; width: 26px; height: 25px; display: grid; place-items: center; border-radius: 4px; }
+#fold svg { transition: transform 200ms var(--ease); }
+#fold[aria-expanded=false] svg { transform: rotate(180deg); }
+@media (hover: hover) { #fold:hover { background: var(--hover); } }
+.find { display: flex; gap: 8px; padding: 12px 14px 10px; border-bottom: 1px solid var(--desk-rule); }
+.find > * { min-width: 0; height: 34px; padding: 0 8px; border: 1.5px solid var(--desk-border); border-radius: 4px; background: var(--desk-panel); color: inherit; font: inherit; font-size: 13px; }
+.find input { flex: 1; }
+.find select { flex: 0 1 112px; }
+.marks { padding: 4px 6px; }
+.marks li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) 34px; align-items: center; gap: 10px; padding: 8px; border-radius: 4px; cursor: pointer; }
+@media (hover: hover) { .marks li:hover { background: var(--hover); } }
+.marks .thumb { width: 64px; height: 48px; display: grid; place-items: center; overflow: hidden; border-radius: 4px; background: var(--desk-paper); font: 700 20px/1 var(--serif); }
+.marks img { width: 100%; height: 100%; object-fit: cover; }
+.marks h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.marks p { overflow: hidden; color: var(--muted); font-size: 11px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.marks .mark { position: relative; width: 34px; height: 40px; display: grid; place-items: center; border-radius: 4px; }
+.marks .mark svg { width: 13px; height: 16px; }
+#markEmpty { padding: 16px; color: var(--muted); font-size: 13px; }
+#markAll { display: block; margin: 0 14px 10px auto; font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#marks [hidden], #side[data-mode=all] .find, #side[data-mode=all] #marks:has(#fold[aria-expanded=false]) > :not(.bar, #fold), #side[data-mode=marks] :is(#fold, #markAll) { display: none; }
+#side[data-mode=marks] { display: flex; }
+#side[data-mode=marks] #marks { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#side[data-mode=marks] .bar i:last-child { margin-right: 14px; }
+#side[data-mode=marks] .marks { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+
 dialog.win { position: fixed; } /* .win의 relative가 이기면 스크롤한 상태에서 맨 위로 튄다 */
 dialog { inset: 0; margin: auto; width: min(760px, 100vw - 32px); max-height: min(640px, 100dvh - 48px); padding: 0; border: 0; overflow: hidden; }
 dialog[open] { display: flex; flex-direction: column; }
@@ -262,6 +290,7 @@ dialog .bar i { margin-left: 46px; }
 @media (max-width: 899px) {
   #rail { display: none; }
   #openSide { display: inline-flex; }
+  #side:not([data-mode=all]) { right: 12px; }
 }
 @media (max-width: 599px) {
   main { padding-bottom: 76px; }
@@ -287,8 +316,9 @@ dialog .bar i { margin-left: 46px; }
   #rail small { display: block; font-size: 11px; line-height: 1.2; }
   .badge { right: calc(50% - 22px); }
   .dot { right: calc(50% - 16px); top: 5px; }
-  #side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) { inset: auto 8px 64px; width: auto; max-height: calc(100dvh - 114px); }
+  #side:not([data-mode=all]) { inset: auto 8px 64px; width: auto; max-height: calc(100dvh - 114px); }
   #side[data-mode=todo] { padding-top: 40px; }
+  #side[data-mode=marks] { top: 50px; max-height: none; } /* 검색 중에 창 크기가 출렁이지 않게 꽉 채운다 */
   #side:not([data-open]) { transform: translateY(12px); }
   .read { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 0; }
   .read > img { max-height: 32dvh; margin-bottom: 0; }
@@ -298,6 +328,9 @@ dialog .bar i { margin-left: 46px; }
   :root { --row: 45px; }
   .todo li:first-child { padding-right: 44px; }
   .del, #memoSave { width: 44px; height: 44px; }
+  .find > *, .marks .mark, #markAll { height: 44px; }
+  .find > * { font-size: 16px; }
+  #fold::before { content: ""; position: absolute; inset: -9px; }
   /* 보이는 크기는 그대로 두고 누르는 영역만 넓힌다 */
   .tool::before, .gear::before { content: ""; position: absolute; inset: calc((100% - 44px) / 2); }
   .card .mark { top: 0; right: 0; width: 44px; height: 44px; }
@@ -332,6 +365,7 @@ dialog .bar i { margin-left: 46px; }
   <button data-show="todo" aria-label="To-do" data-tip="To-do" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6.500 10l2.500 2.500 4.500-5"/></svg><small>To-do</small><span class="badge" id="badge"></span></button>
   <button data-show="upcoming" aria-label="Upcoming" data-tip="Upcoming" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v13H3zM3 8h14M7 2v4M13 2v4"/></svg><small>Upcoming</small><span class="dot" id="dot"></span></button>
   <button data-show="memo" aria-label="Quick Memo" data-tip="Quick Memo" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v10l-4 4H3zM17 13h-4v4M6 7h8M6 10h5"/></svg><small>Memo</small></button>
+  <button data-show="marks" aria-label="Bookmarks" data-tip="Bookmarks" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17.500V3h10v14.500l-5-4z"/></svg><small>Bookmarks</small></button>
   <span class="face wide"><img src="assets/cat.png" alt=""></span>
 </nav>
 
@@ -356,6 +390,17 @@ dialog .bar i { margin-left: 46px; }
       <button id="memoSave" aria-label="메모 저장"><img class="ink" src="assets/save.png" width="20" height="20" alt=""></button>
       <textarea id="memo" aria-label="빠른 메모"></textarea>
     </div>
+  </section>
+  <section class="win" id="marks">
+    <h2 class="bar"><i></i><span>BOOKMARKS <span id="markCount"></span></span><i></i></h2>
+    <button id="fold" aria-label="북마크 접기" aria-controls="markList"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg></button>
+    <div class="find" id="findRow">
+      <input type="search" id="find" aria-label="북마크 검색" placeholder="제목·출처 검색" autocomplete="off">
+      <select id="findTopic" aria-label="주제별로 보기"></select>
+    </div>
+    <ul class="marks" id="markList"></ul>
+    <p id="markEmpty" role="status"></p>
+    <button id="markAll">전체 보기</button>
   </section>
 </aside>
 
@@ -409,20 +454,92 @@ function toast(text, action, run) {
 }
 
 // 북마크: 피드가 바뀌어도 남도록 항목을 통째로 저장한다. 글자만 있는 항목은 예전 예시 카드의 것이라 읽지 않는다
-const bookmarks = new Map(load('bookmarks', []).filter(b => b?.id).map(b => [b.id, b]));
+const savedMarks = () => load('bookmarks', []).filter(b => b?.id).map(b => [b.id, b]);
+const bookmarks = new Map(savedMarks());
+function syncMarks() {
+  for (const button of document.querySelectorAll('[data-mark]')) button.ariaPressed = String(bookmarks.has(button.dataset.mark));
+  renderMarks();
+}
+function saveMarks() {
+  if (!save('bookmarks', [...bookmarks.values()])) toast('저장 공간이 부족해 북마크를 저장하지 못했어요');
+  syncMarks();
+}
+// 앱과 브라우저 탭을 함께 켜 두었을 때 서로의 북마크를 지우지 않게 한다
+addEventListener('storage', e => {
+  if (e.key !== 'bookmarks') return;
+  bookmarks.clear();
+  for (const [id, item] of savedMarks()) bookmarks.set(id, item);
+  syncMarks();
+});
 function markButton(item, className, label = '') {
   const button = el('button', { className, innerHTML: MARK + label, ariaLabel: `${titleOf(item)} 북마크`, ariaPressed: String(bookmarks.has(item.id)) });
   button.dataset.mark = item.id;
   button.onclick = () => {
-    if (!bookmarks.delete(item.id)) bookmarks.set(item.id, { ...item, savedAt: new Date().toISOString() });
-    if (!save('bookmarks', [...bookmarks.values()])) toast('저장 공간이 부족해 북마크를 저장하지 못했어요');
-    document.querySelectorAll(`[data-mark="${CSS.escape(item.id)}"]`).forEach(b => { b.ariaPressed = String(bookmarks.has(item.id)); });
+    const old = bookmarks.get(item.id);
+    old ? bookmarks.delete(item.id) : bookmarks.set(item.id, { ...item, savedAt: new Date().toISOString() });
+    saveMarks();
     pop(button.firstElementChild);
+    // 모달이 열려 있으면 알림을 누를 수 없고, 같은 버튼을 다시 누르면 된다
+    if (old && !$('modal').open) toast('북마크를 해제했어요', '실행 취소', () => { bookmarks.set(item.id, old); saveMarks(); });
   };
   return button;
 }
 const sourceLink = (item, className) =>
   el('a', { className, href: item.canonicalUrl, target: '_blank', rel: 'noopener', innerHTML: `원문 보기 ${ARROW}` });
+
+// 북마크 목록
+const plainText = text => text.normalize('NFKC').toLowerCase();
+function markRow(item) {
+  const title = el('h3', { textContent: titleOf(item) }), open = el('button', { className: 'open', ariaLabel: `${titleOf(item)} 자세히 보기` });
+  const thumb = el('div', { className: 'thumb', ariaHidden: 'true' }), video = youtube(item), src = video ? `https://i.ytimg.com/vi/${video}/mqdefault.jpg` : item.image?.url;
+  const letter = () => thumb.replaceChildren(item.source[0]);
+  src ? thumb.append(el('img', { alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', onerror: letter, src })) : letter();
+  const mark = markButton(item, 'mark'), remove = mark.onclick;
+  const node = el('li', {}, open, thumb, el('div', {}, title, el('p', { textContent: [item.source, item.savedAt && `${timeAgo(new Date(item.savedAt))} 저장`].filter(Boolean).join(' · ') })), mark);
+  mark.onclick = () => { // 지운 자리의 다음 글로 포커스를 옮긴다
+    const i = [...$('markList').children].indexOf(node);
+    remove();
+    ($('markList').children[i] ?? $('markList').lastElementChild)?.querySelector('.mark').focus();
+  };
+  node.onclick = e => { if (!e.target.closest('.mark')) openModal({ item, node }); };
+  return { item, node, update: () => { title.textContent = titleOf(item); } };
+}
+function renderMarks() {
+  const saved = [...bookmarks.values()].sort((a, b) => (b.savedAt ?? '').localeCompare(a.savedAt ?? ''));
+  const topic = saved.some(b => b.topic === $('findTopic').value) ? $('findTopic').value : '';
+  $('findTopic').replaceChildren(new Option('모든 주제', ''), ...Object.entries(TOPICS).filter(([id]) => saved.some(b => b.topic === id)).map(([id, name]) => new Option(name, id)));
+  $('findTopic').value = topic;
+  const words = plainText($('find').value).split(/\s+/).filter(Boolean);
+  const matches = item => {
+    const text = plainText([item.title, titleOf(item), item.source].join(' '));
+    return (!topic || item.topic === topic) && words.every(word => text.includes(word));
+  };
+  const rows = ($('side').dataset.mode === 'marks' ? saved.filter(matches) : saved.slice(0, 3)).map(markRow);
+  $('markList').replaceChildren(...rows.map(row => row.node));
+  $('markCount').textContent = saved.length || '';
+  document.querySelector('[data-show=marks]').ariaLabel = `Bookmarks, 저장한 글 ${saved.length}개`;
+  $('findRow').hidden = $('markAll').hidden = !saved.length;
+  $('markList').hidden = !rows.length;
+  $('markEmpty').hidden = Boolean(rows.length);
+  $('markEmpty').textContent = saved.length ? '찾는 글이 없어요.' : '카드의 북마크를 눌러 나중에 볼 글을 저장하세요.';
+  if (!translating || !overlay) return;
+  rows.forEach(row => queue.add(row));
+  translateQueue();
+}
+$('find').oninput = $('findTopic').onchange = renderMarks;
+$('find').onkeydown = e => {
+  if (e.key !== 'Escape' || e.isComposing || !$('find').value) return;
+  e.preventDefault(); // 검색어만 지우고 목록은 닫지 않는다
+  $('find').value = '';
+  renderMarks();
+};
+$('markAll').onclick = () => { show('marks'); $('find').focus(); };
+function setFold(open) {
+  $('fold').ariaExpanded = String(open);
+  $('fold').ariaLabel = open ? '북마크 접기' : '북마크 펼치기';
+}
+setFold(load('marksOpen', true));
+$('fold').onclick = () => { const open = $('fold').ariaExpanded !== 'true'; setFold(open); save('marksOpen', open); };
 
 // 숨기기: 글 하나 또는 출처 전체
 const hidden = { items: [], sources: [], ...load('hidden', {}) };
@@ -499,6 +616,7 @@ async function translateQueue() {
     queue.delete(card);
     const { item } = card;
     if (!translating) break;
+    if (translations[item.title]) card.update(); // 같은 글이 피드와 북마크에 함께 있을 수 있다
     if (item.language === 'ko' || translations[item.title]) continue;
     try {
       const t = await translator(item.language);
@@ -524,6 +642,7 @@ function setTranslating(on) {
     card.update();
     if (on) { near.unobserve(card.node); near.observe(card.node); }
   }
+  renderMarks();
 }
 $('translate').hidden = !('Translator' in self);
 $('translate').ariaPressed = String(translating);
@@ -616,7 +735,7 @@ function render(next) {
   feed = next;
   near.disconnect();
   queue.clear();
-  const titles = new Set(feed.items.map(item => item.title));
+  const titles = new Set([...feed.items, ...bookmarks.values()].map(item => item.title));
   translations = Object.fromEntries(Object.entries(translations).filter(([title]) => titles.has(title)));
   plainCount = 1; // 바탕색이 '주요 논문'과 겹치지 않게
   const visible = feed.items.filter(item => !isHidden(item)), list = papers(visible).map(x => x.item);
@@ -687,14 +806,18 @@ function layout() {
 }
 
 // 사이드바. 늘 접힌 채로 시작하고, 열려도 피드의 배치는 그대로다
-let overlay = null; // null | 'all' | 'todo' | 'upcoming' | 'memo'
+let overlay = null; // null | 'all' | 'todo' | 'upcoming' | 'memo' | 'marks'
 function show(name) {
   overlay = overlay === name ? null : name;
-  if (overlay) $('side').dataset.mode = overlay;
+  if (overlay) {
+    $('side').dataset.mode = overlay;
+    $('find').value = $('findTopic').value = '';
+    renderMarks();
+  }
   $('side').toggleAttribute('data-open', Boolean(overlay));
   for (const button of document.querySelectorAll('[data-show]')) button.ariaExpanded = String(overlay === button.dataset.show);
   $('openSide').ariaExpanded = String(overlay === 'all');
-  if (overlay === 'all' && !still.matches) ['todo', 'up', 'note'].forEach((id, i) => // 위에서부터 하나씩
+  if (overlay === 'all' && !still.matches) ['todo', 'up', 'note', 'marks'].forEach((id, i) => // 위에서부터 하나씩
     $(id).animate([{ opacity: 0, transform: 'translateX(100%)' }, {}], { duration: 320, delay: i * 90, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }));
 }
 function closeOverlay() {
@@ -708,6 +831,7 @@ $('openSide').onclick = () => show('all');
 new ResizeObserver(() => layout()).observe($('feed'));
 addEventListener('resize', () => layout()); // 피드 너비는 같고 열 수만 바뀌는 구간이 있다
 show(null);
+renderMarks();
 startFeed();
 
 // 바깥 클릭은 임시 창만 닫고 아래 카드로 전달하지 않는다. 글자를 드래그하다 밖에서 놓은 경우는 제외
@@ -762,7 +886,7 @@ function openDigest({ item, node }, list, sources) {
 function showModal(node) {
   $('modal').onclose = () => {
     $('read').replaceChildren();
-    node.querySelector('.open').focus({ preventScroll: true });
+    (node.isConnected ? node.querySelector('.open') : $('find')).focus({ preventScroll: true }); // 목록에서 연 글을 해제하면 그 줄이 없다
   };
   $('modal').showModal();
   $('read').scrollTop = 0;
