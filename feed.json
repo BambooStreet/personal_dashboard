@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-01T09:06:10Z",
+ "generatedAt": "2027-01-01T12:12:21Z",
  "collected": 385,
  "sources": [
   {
@@ -223,6 +223,199 @@
  ],
  "items": [
   {
+   "id": "barks.jp/news/1113313",
+   "canonicalUrl": "https://barks.jp/news/1113313",
+   "sourceId": "barks",
+   "source": "BARKS",
+   "title": "44MAGNUM、12年ぶり新曲「Higher! Higher!」を2月配信リリース",
+   "names": [
+    "Higher! Higher!"
+   ],
+   "originalTitle": null,
+   "summary": "44MAGNUMが2027年12月21日、メジャーデビュー44周年を迎える。このアニバーサリーイヤー企画の第一弾として、実に12年ぶりとなる書き下ろし新曲「Higher! Higher!」が2027年2月6日（土）に配信リリースされることが決定した。また、最新アーティスト写真と「Higher! Higher!」のジャケット写真も公開された。 12年の沈黙を破り放たれる「Higher!…",
+   "language": "ja",
+   "publishedAt": "2027-01-01T12:00:36Z",
+   "topic": "jpop",
+   "intent": "news",
+   "medium": "text",
+   "tags": [
+    "신곡",
+    "공연"
+   ],
+   "quality": 70,
+   "image": {
+    "url": "https://new-img.barks.jp/wp-content/uploads/2027/01/31213125/44MAGNUM_%E3%82%A2%E3%83%BC%E5%86%99.jpg",
+    "width": null,
+    "height": null,
+    "alt": "44MAGNUM、12年ぶり新曲「Higher! Higher!」を2月配信リリース",
+    "credit": "BARKS"
+   },
+   "videoUrl": null,
+   "relatedLinks": [],
+   "event": null
+  },
+  {
+   "id": "barks.jp/news/1113385",
+   "canonicalUrl": "https://barks.jp/news/1113385",
+   "sourceId": "barks",
+   "source": "BARKS",
+   "title": "Kvi Baba、二万人が熱狂したKアリーナ公演のラストソング「Stay With Me」ライブ映像公開",
+   "names": [
+    "Stay With Me",
+    "Kvi Baba"
+   ],
+   "originalTitle": null,
+   "summary": "Kvi Babaが2027年の幕開けに、ワンマン公演＜Shout Out to Jesus -ENCORE- in K-ARENA YOKOHAMA＞より、ライブ映像第2弾となる「Stay With Me」を公開した。同ライブ映像は2026年11月3日にKアリーナ横浜で収録されたものであり、客席を練り歩いたKアリーナ公演のラストソングだ。…",
+   "language": "ja",
+   "publishedAt": "2027-01-01T12:00:00Z",
+   "topic": "jpop",
+   "intent": "news",
+   "medium": "text",
+   "tags": [
+    "신곡",
+    "공연",
+    "라이브 영상"
+   ],
+   "quality": 70,
+   "image": {
+    "url": "https://new-img.barks.jp/wp-content/uploads/2027/01/01192408/KviBaba%E3%82%A2%E3%83%BC%E5%86%99-1024x682.jpeg",
+    "width": 1024,
+    "height": 682,
+    "alt": "Kvi Baba、二万人が熱狂したKアリーナ公演のラストソング「Stay With Me」ライブ映像公開",
+    "credit": "BARKS"
+   },
+   "videoUrl": null,
+   "relatedLinks": [],
+   "event": null
+  },
+  {
+   "id": "cined.com/edit-room-vs-editroom-free-video-editors-premiere-final-cut-pro",
+   "canonicalUrl": "https://www.cined.com/edit-room-vs-editroom-free-video-editors-premiere-final-cut-pro/",
+   "sourceId": "cined",
+   "source": "CineD",
+   "title": "Edit Room vs. Editroom – Can Two Free Video Editors Challenge Premiere?",
+   "names": [
+    "Edit Room"
+   ],
+   "originalTitle": null,
+   "summary": "Two developers, two new apps, and almost the same name. Edit Room by Yoav Levavi and Editroom by Robbie Tilton are both made for Macs with Apple silicon, both cost nothing at the moment, and both let an AI assistant like Claude work directly on your timeline. So which free video…",
+   "language": "en",
+   "publishedAt": "2027-01-01T11:30:20Z",
+   "topic": "editing",
+   "intent": "magazine",
+   "medium": "text",
+   "tags": [
+    "편집",
+    "DaVinci Resolve"
+   ],
+   "quality": 70,
+   "image": {
+    "url": "https://www.cined.com/content/uploads/2026/12/edit-room-vs-editroom-video-editors-featured-768x432.jpg",
+    "width": 768,
+    "height": 432,
+    "alt": "Edit Room vs. Editroom – Can Two Free Video Editors Challenge Premiere?",
+    "credit": "CineD"
+   },
+   "videoUrl": null,
+   "relatedLinks": [],
+   "event": null
+  },
+  {
+   "id": "barks.jp/news/1113252",
+   "canonicalUrl": "https://barks.jp/news/1113252",
+   "sourceId": "barks",
+   "source": "BARKS",
+   "title": "Wienners、元旦に贈る“めでたい”ナンバー「来光」本日配信＆MV公開",
+   "names": [
+    "Wienners"
+   ],
+   "originalTitle": null,
+   "summary": "Wiennersが、新ボーカル・YUURI加入から丸一年となる元旦に新曲「来光」を配信リリースし、あわせてMVを公開した。 新ボーカル・YUURI加入から丸一年を経たWiennersが元旦に贈るのは、玉屋節炸裂の“ご来光チューン”。お正月にぴったりのめでたいナンバーに仕上がっているという。 そんな同曲のMVは、お遍路をしながら、八咫烏と出会い、さまざまな試練を乗り越え、ご来光を目指すメンバーの姿を描いたファンタジーストーリーに。映像ディレクターは、ジャケットデザインも手がけたKASICOが担当している。…",
+   "language": "ja",
+   "publishedAt": "2027-01-01T11:00:00Z",
+   "topic": "jpop",
+   "intent": "news",
+   "medium": "text",
+   "tags": [
+    "신곡",
+    "공연"
+   ],
+   "quality": 70,
+   "image": {
+    "url": "https://new-img.barks.jp/wp-content/uploads/2026/01/31162955/Wienners-768x512.jpg",
+    "width": 1024,
+    "height": 682,
+    "alt": "Wienners、元旦に贈る“めでたい”ナンバー「来光」本日配信＆MV公開",
+    "credit": "BARKS"
+   },
+   "videoUrl": null,
+   "relatedLinks": [],
+   "event": null
+  },
+  {
+   "id": "barks.jp/news/1113124",
+   "canonicalUrl": "https://barks.jp/news/1113124",
+   "sourceId": "barks",
+   "source": "BARKS",
+   "title": "Straight Angeli、メジャー1st EPリリース決定",
+   "names": [
+    "Straight Angeli"
+   ],
+   "originalTitle": null,
+   "summary": "Straight Angeliが、2027年4月28日にメジャー1st EPをリリースすることを自身のYouTubeチャンネルにて発表した。 この嬉しいお知らせは、新年の挨拶と共にStraight Angeliからの大発表としてアナウンスされた。あわせて、リリースイベントの開催についても発表された。 イベントは1月30日（土）の埼玉・エミテラス所沢を皮切りに様々な箇所で実施する形となり、イベントはさらに増えていくとのこと。メジャー1st…",
+   "language": "ja",
+   "publishedAt": "2027-01-01T11:00:00Z",
+   "topic": "jpop",
+   "intent": "news",
+   "medium": "text",
+   "tags": [
+    "신곡",
+    "공연"
+   ],
+   "quality": 70,
+   "image": {
+    "url": "https://new-img.barks.jp/wp-content/uploads/2026/11/28134909/SA_%E3%82%A2%E3%83%BC%E5%86%99_0909_srgb-1024x768.jpg",
+    "width": 1024,
+    "height": 768,
+    "alt": "Straight Angeli、メジャー1st EPリリース決定",
+    "credit": "BARKS"
+   },
+   "videoUrl": null,
+   "relatedLinks": [],
+   "event": null
+  },
+  {
+   "id": "barks.jp/news/1113374",
+   "canonicalUrl": "https://barks.jp/news/1113374",
+   "sourceId": "barks",
+   "source": "BARKS",
+   "title": "【レポート】湘南乃風、「元旦から一番いい日を作っていこう」カウントダウンライブでROADTO25周年を発表",
+   "names": [
+    "ROADTO25"
+   ],
+   "originalTitle": null,
+   "summary": "人生の喜怒哀楽を全身で表現する比類なき４ピース・クルーの湘南乃風が、東京体育館でカウントダウンライブ＜湘南乃風 2026-2027 カウントダウンライブ〜ラム上等〜＞を開催した。2007年～2008年の大阪城ホール、2023年～2024年の神戸ワールド記念ホールに次ぐ3度目で、関東圏での単独カウントダウンライブは初となる。…",
+   "language": "ja",
+   "publishedAt": "2027-01-01T10:22:33Z",
+   "topic": "jpop",
+   "intent": "magazine",
+   "medium": "text",
+   "tags": [
+    "공연"
+   ],
+   "quality": 70,
+   "image": {
+    "url": "https://new-img.barks.jp/wp-content/uploads/2027/01/01185604/%E9%9B%86%E5%90%882__261231.jpg",
+    "width": null,
+    "height": null,
+    "alt": "【レポート】湘南乃風、「元旦から一番いい日を作っていこう」カウントダウンライブでROADTO25周年を発表",
+    "credit": "BARKS"
+   },
+   "videoUrl": null,
+   "relatedLinks": [],
+   "event": null
+  },
+  {
    "id": "barks.jp/news/1113362",
    "canonicalUrl": "https://barks.jp/news/1113362",
    "sourceId": "barks",
@@ -256,12 +449,13 @@
    "canonicalUrl": "https://www.provideocoalition.com/aenew2026/",
    "sourceId": "provideo",
    "source": "ProVideo Coalition",
-   "title": "New features in After Effects in 2026",
+   "title": "AI & new features in After Effects in 2026",
    "names": [
-    "After Effects"
+    "After Effects",
+    "AI"
    ],
    "originalTitle": null,
-   "summary": "AI has put pressure on artists and companies that have supported them, especially if there’s a subscription instead of user license. Adobe subscription prices have risen over the years and now there added costs of AI credits added to the price. And this year, competitors have…",
+   "summary": "AI has put pressure on artists and companies that have supported them, especially if there’s a subscription instead of user license. Adobe subscription prices have risen over the years and now there the costs of AI credits added to the price. Also this year, competitors have…",
    "language": "en",
    "publishedAt": "2027-01-01T07:59:26Z",
    "topic": "editing",
@@ -273,9 +467,9 @@
    "quality": 75,
    "image": {
     "url": "https://www.provideocoalition.com/wp-content/uploads/aeicon_b-417x400.jpg",
-    "width": 206,
-    "height": 198,
-    "alt": "New features in After Effects in 2026",
+    "width": 173,
+    "height": 165,
+    "alt": "AI & new features in After Effects in 2026",
     "credit": "ProVideo Coalition"
    },
    "videoUrl": null,
@@ -538,161 +732,6 @@
    "event": null
   },
   {
-   "id": "barks.jp/news/1113230",
-   "canonicalUrl": "https://barks.jp/news/1113230",
-   "sourceId": "barks",
-   "source": "BARKS",
-   "title": "マカロニえんぴつ、全国11都市16公演のホール＆アリーナツアーを今秋より開催",
-   "names": [],
-   "originalTitle": null,
-   "summary": "マカロニえんぴつが9月より、全国11都市16公演のホール＆アリーナツアー＜マカロックツアーvol.24 ～出た目のデタラメ、似合ったストーリーになる篇～＞を開催することが発表となった。 2026年末には全公演ソールドアウトとなったアリーナツアーを大盛況のうちに終え、2027年春に全国のZeppを巡るワンマン＆対バンツアーの開催を発表したばかり。また、『第77回NHK紅白歌合戦』出場や『第68回日本レコード大賞』作詩賞(ポップス部門)受賞など、その勢いはとどまることがない。 そして発表されたホール＆アリーナツアー＜マカロックツアーvol.24…",
-   "language": "ja",
-   "publishedAt": "2027-01-01T03:00:00Z",
-   "topic": "jpop",
-   "intent": "news",
-   "medium": "text",
-   "tags": [
-    "공연"
-   ],
-   "quality": 70,
-   "image": {
-    "url": "https://new-img.barks.jp/wp-content/uploads/2026/12/31160925/01_%E3%83%9E%E3%82%AB%E3%83%AD%E3%83%8B%E3%81%88%E3%82%93%E3%81%B4%E3%81%A4_%E6%96%B0%E3%82%A2%E3%83%BC%E3%83%86%E3%82%A3%E3%82%B9%E3%83%88%E5%86%99%E7%9C%9F-1024x768.jpg",
-    "width": 1024,
-    "height": 768,
-    "alt": "マカロニえんぴつ、全国11都市16公演のホール＆アリーナツアーを今秋より開催",
-    "credit": "BARKS"
-   },
-   "videoUrl": null,
-   "relatedLinks": [],
-   "event": null
-  },
-  {
-   "id": "barks.jp/news/1113205",
-   "canonicalUrl": "https://barks.jp/news/1113205",
-   "sourceId": "barks",
-   "source": "BARKS",
-   "title": "Psycho le Cému 30周年プロジェクト始動、ファイナルは2029年に初の日本武道館",
-   "names": [
-    "Psycho le C",
-    "mu 30"
-   ],
-   "originalTitle": null,
-   "summary": "Psycho le Cémuが、結成30周年に向けた大型プロジェクト『30th Project 2027〜2029「PSYCHO QUEST」』の始動を発表した。47都道府県ツアーと初の日本武道館公演を開催する。 独創的なヴィジュアルと唯一無二の世界観、ジャンルの枠を超えたエンターテインメント性で、長年にわたり活動を続けてきたPsycho le Cému。2029年の結成から30年という節目に向けて、2027年から3年間かけて展開されるプロジェクトが『PSYCHO…",
-   "language": "ja",
-   "publishedAt": "2027-01-01T03:00:00Z",
-   "topic": "jpop",
-   "intent": "news",
-   "medium": "text",
-   "tags": [
-    "공연"
-   ],
-   "quality": 70,
-   "image": {
-    "url": "https://new-img.barks.jp/wp-content/uploads/2026/12/31151203/01_PLC2027_group_ap-768x543.jpg",
-    "width": 1024,
-    "height": 723,
-    "alt": "Psycho le Cému 30周年プロジェクト始動、ファイナルは2029年に初の日本武道館",
-    "credit": "BARKS"
-   },
-   "videoUrl": null,
-   "relatedLinks": [],
-   "event": null
-  },
-  {
-   "id": "barks.jp/news/1113188",
-   "canonicalUrl": "https://barks.jp/news/1113188",
-   "sourceId": "barks",
-   "source": "BARKS",
-   "title": "ACIDMAN主催フェス＜SAI＞、結成30周年の集大成として5年ぶり3度目の開催決定「最高の2日間を過ごしましょう！」",
-   "names": [
-    "ACIDMAN",
-    "SAI"
-   ],
-   "originalTitle": null,
-   "summary": "ACIDMANが結成30周年を迎える2027年、アニバーサリーイヤーの集大成として自身主催ロックフェス＜SAITAMA ROCK FESTIVAL “SAI” 2027＞を開催することが発表となった。 ＜SAI＞開催は2017年、2022年に続いて3度目。今回もメンバー全員の故郷である埼玉県のGMOアリーナさいたま(旧・さいたまスーパーアリーナ)を舞台に、11月27日(土)および28日(日)の2日間にわたり開催される。 2017年、ACIDMANの結成20周年を機にスタートした＜SAI＞は、10-FEET、MAN WITH A MISSION、THE…",
-   "language": "ja",
-   "publishedAt": "2027-01-01T03:00:00Z",
-   "topic": "jpop",
-   "intent": "news",
-   "medium": "text",
-   "tags": [
-    "공연"
-   ],
-   "quality": 70,
-   "image": {
-    "url": "https://new-img.barks.jp/wp-content/uploads/2027/01/31142353/01_ACIDMAN_20231129%E8%A7%A3%E7%A6%81%E3%82%A2%E3%83%BC%E5%86%99_-1024x682.jpg",
-    "width": 1024,
-    "height": 682,
-    "alt": "ACIDMAN主催フェス＜SAI＞、結成30周年の集大成として5年ぶり3度目の開催決定「最高の2日間を過ごしましょう！」",
-    "credit": "BARKS"
-   },
-   "videoUrl": null,
-   "relatedLinks": [],
-   "event": null
-  },
-  {
-   "id": "barks.jp/news/1113093",
-   "canonicalUrl": "https://barks.jp/news/1113093",
-   "sourceId": "barks",
-   "source": "BARKS",
-   "title": "DREAMS COME TRUE、＜ドリカムワンダーランド＞5大ドームツアー開催決定",
-   "names": [
-    "DREAMS COME TRUE"
-   ],
-   "originalTitle": null,
-   "summary": "DREAMS COME TRUEが、4年に一度のグレイテストヒッツライブ＜史上最強の移動遊園地 DREAMS COME TRUE IN WONDERLAND＞の開催スケジュールを解禁した。 2027年は、DREAMS COME TRUE デビュー38（ミワ）周年＆＜史上最強の移動遊園地 DREAMS COME TRUE IN WONDERLAND＞（以下、＜ドリカムワンダーランド＞）10回⽬の開催が重なるスペシャルイヤーとなる。そんな節目に開催される＜ドリカムワンダーランド＞は、7月31日（土）北海道・大和ハウス プレミスト…",
-   "language": "ja",
-   "publishedAt": "2027-01-01T03:00:00Z",
-   "topic": "jpop",
-   "intent": "news",
-   "medium": "text",
-   "tags": [
-    "신곡",
-    "공연"
-   ],
-   "quality": 70,
-   "image": {
-    "url": "https://new-img.barks.jp/wp-content/uploads/2026/12/30141648/%E3%80%8ETHE-10TH%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BC%B7%E3%81%AE%E7%A7%BB%E5%8B%95%E9%81%8A%E5%9C%92%E5%9C%B0-DREAMS-COME-TRUE-IN-WONDERLAND-2027%E3%80%8FDREAMS-COME-TRUE%E3%82%A2%E3%83%BC%E3%83%86%E3%82%A3%E3%82%B9%E3%83%88%E5%86%99%E7%9C%9F_%E3%82%AF%E3%83%AC%E3%82%B8%E3%83%83%E3%83%88%EF%BC%9A%C2%A9-DCTentertainment-896x1024.jpg",
-    "width": 896,
-    "height": 1024,
-    "alt": "DREAMS COME TRUE、＜ドリカムワンダーランド＞5大ドームツアー開催決定",
-    "credit": "BARKS"
-   },
-   "videoUrl": null,
-   "relatedLinks": [],
-   "event": null
-  },
-  {
-   "id": "barks.jp/news/1113089",
-   "canonicalUrl": "https://barks.jp/news/1113089",
-   "sourceId": "barks",
-   "source": "BARKS",
-   "title": "ジェニーハイ、“再”メジャーデビュー発表 「また5人で動けることになって本当によかったです」",
-   "names": [],
-   "originalTitle": null,
-   "summary": "ドラム・籔千豊、ベース・くっきー！（野性爆弾）、キーボード・新垣隆、ボーカル・中嶋イッキュウ（tricot）、ギター＆プロデュース・川谷絵音（indigo la End / ゲスの極み乙女。 / ichikoro / 礼賛）による5人組バンド・ジェニーハイが、2027年元旦にビクターエンタテインメントより再メジャーデビューすることを発表した。 2027年春に作品をリリース予定であることもあわせて発表。さらに、メンバーから再メジャーデビューに向けたコメントも到着した。 ◆ ◆ ◆…",
-   "language": "ja",
-   "publishedAt": "2027-01-01T03:00:00Z",
-   "topic": "jpop",
-   "intent": "news",
-   "medium": "text",
-   "tags": [
-    "신곡",
-    "공연"
-   ],
-   "quality": 70,
-   "image": {
-    "url": "https://new-img.barks.jp/wp-content/uploads/2026/12/30155658/%E3%82%B8%E3%82%A7%E3%83%8B%E3%83%BC%E3%83%8F%E3%82%A4_%E3%82%A2%E3%83%BC%E5%86%99-1024x854.jpg",
-    "width": 1024,
-    "height": 854,
-    "alt": "ジェニーハイ、“再”メジャーデビュー発表 「また5人で動けることになって本当によかったです」",
-    "credit": "BARKS"
-   },
-   "videoUrl": null,
-   "relatedLinks": [],
-   "event": null
-  },
-  {
    "id": "provideocoalition.com/one-guy-one-ai-one-sci-fi-war-short-film",
    "canonicalUrl": "https://www.provideocoalition.com/one-guy-one-ai-one-sci-fi-war-short-film/",
    "sourceId": "provideo",
@@ -773,30 +812,6 @@
     "alt": "6 Things I Learned as a Filmmaker in 2026",
     "credit": "No Film School"
    },
-   "videoUrl": null,
-   "relatedLinks": [],
-   "event": null
-  },
-  {
-   "id": "arxiv:2612.51119",
-   "canonicalUrl": "https://arxiv.org/abs/2612.51119",
-   "sourceId": "arxiv",
-   "source": "arXiv",
-   "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
-   "names": [],
-   "originalTitle": null,
-   "summary": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error…",
-   "language": "en",
-   "publishedAt": "2026-12-31T18:41:57Z",
-   "topic": "physical-ai",
-   "intent": "news",
-   "medium": "text",
-   "tags": [
-    "VLA",
-    "sim-to-real"
-   ],
-   "quality": 70,
-   "image": null,
    "videoUrl": null,
    "relatedLinks": [],
    "event": null
@@ -2292,6 +2307,39 @@
    "event": null
   },
   {
+   "id": "arxiv:2612.51119",
+   "canonicalUrl": "https://arxiv.org/abs/2612.51119",
+   "sourceId": "hf",
+   "source": "Hugging Face Papers",
+   "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+   "names": [],
+   "originalTitle": null,
+   "summary": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error…",
+   "language": "en",
+   "publishedAt": "2026-12-31T00:00:00Z",
+   "topic": "physical-ai",
+   "intent": "news",
+   "medium": "text",
+   "tags": [
+    "VLA",
+    "sim-to-real"
+   ],
+   "quality": 85,
+   "image": null,
+   "videoUrl": null,
+   "relatedLinks": [
+    {
+     "label": "프로젝트",
+     "url": "https://wozengyi.github.io/RoboITT"
+    },
+    {
+     "label": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.51119"
+    }
+   ],
+   "event": null
+  },
+  {
    "id": "arxiv:2612.49425",
    "canonicalUrl": "https://arxiv.org/abs/2612.49425",
    "sourceId": "arxiv",
@@ -3693,9 +3741,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/Y7LqSzkysgQ/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/Y7LqSzkysgQ/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "2026 Update",
     "credit": "1X"
    },
@@ -3753,9 +3801,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i1.ytimg.com/vi/8HwGn8u5sww/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/8HwGn8u5sww/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "NEO Friends & Family Delivery",
     "credit": "1X"
    },
@@ -4181,9 +4229,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/8oaU3R0zkFM/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/8oaU3R0zkFM/mqdefault.jpg",
+    "width": 320,
+    "height": 180,
     "alt": "Vaundy - しわあわせ / THE FIRST TAKE",
     "credit": "THE FIRST TAKE"
    },
@@ -4608,9 +4656,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i3.ytimg.com/vi/nDaCgEdCCyw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/nDaCgEdCCyw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "NEO Salt Flats",
     "credit": "1X"
    },
@@ -4850,9 +4898,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/9y90rqOEI2Y/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/9y90rqOEI2Y/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Why Movies Hide Their Most Powerful Characters",
     "credit": "StudioBinder"
    },
@@ -4912,9 +4960,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i3.ytimg.com/vi/JhUED_pOjqc/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/JhUED_pOjqc/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Fully Open Source: Unitree Dex5-S Pen Spinning and New Teleoperation Skills",
     "credit": "Unitree Robotics"
    },
@@ -4955,44 +5003,6 @@
     {
      "label": "Hugging Face",
      "url": "https://huggingface.co/papers/2612.45578"
-    }
-   ],
-   "event": null
-  },
-  {
-   "id": "arxiv:2612.45377",
-   "canonicalUrl": "https://arxiv.org/abs/2612.45377",
-   "sourceId": "hf",
-   "source": "Hugging Face Papers",
-   "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
-   "names": [
-    "PodeRUA",
-    "VLMs"
-   ],
-   "originalTitle": null,
-   "summary": "Enabling robots to perform long-horizon manipulation requires combining high-level visual-language reasoning with low-level control. End-to-end policies, i.e., vision-language-action models (VLAs) and world-action models (WAMs), entangle 3D geometry and kinematics inside their…",
-   "language": "en",
-   "publishedAt": "2026-12-28T00:00:00Z",
-   "topic": "physical-ai",
-   "intent": "news",
-   "medium": "text",
-   "tags": [
-    "VLA",
-    "manipulation",
-    "world-model",
-    "sim-to-real"
-   ],
-   "quality": 85,
-   "image": null,
-   "videoUrl": null,
-   "relatedLinks": [
-    {
-     "label": "프로젝트",
-     "url": "https://chongyu-fan.netlify.app/posts/poderua"
-    },
-    {
-     "label": "Hugging Face",
-     "url": "https://huggingface.co/papers/2612.45377"
     }
    ],
    "event": null
@@ -5224,9 +5234,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/tDdsZpeDLdQ/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/tDdsZpeDLdQ/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "5 Ways To Shoot Car Scenes",
     "credit": "In Depth Cine"
    },
@@ -5255,9 +5265,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i2.ytimg.com/vi/yXazuWu9zII/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/yXazuWu9zII/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Setting up Audio Recording in DaVinci Resolve",
     "credit": "Blackmagic Design"
    },
@@ -5684,9 +5694,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i3.ytimg.com/vi/z-Bv53cs76g/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/z-Bv53cs76g/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "ASIAN KUNG-FU GENERATION『世界を取り戻せ / Take The World Back Again』Music Video Behind the Scenes",
     "credit": "ASIAN KUNG-FU GENERATION"
    },
@@ -5872,9 +5882,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/1d5Kqmgl6Y8/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/1d5Kqmgl6Y8/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "≒JOY - ロックスター様 / THE FIRST TAKE",
     "credit": "THE FIRST TAKE"
    },
@@ -6194,9 +6204,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i3.ytimg.com/vi/JMzCxBFsUSo/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/JMzCxBFsUSo/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "How to Set Up a Remote Monitoring Session in DaVinci Resolve",
     "credit": "Blackmagic Design"
    },
@@ -6523,46 +6533,13 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/mZDAC5Sl2hw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/mZDAC5Sl2hw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "星街すいせい - だって僕は / THE FIRST TAKE",
     "credit": "THE FIRST TAKE"
    },
    "videoUrl": "https://www.youtube.com/watch?v=mZDAC5Sl2hw",
-   "relatedLinks": [],
-   "event": null
-  },
-  {
-   "id": "cined.com/samyang-af-28-135mm-f2-8-vcm-fe-constant-f2-8-zoom-with-vcm-autofocus",
-   "canonicalUrl": "https://www.cined.com/samyang-af-28-135mm-f2-8-vcm-fe-constant-f2-8-zoom-with-vcm-autofocus/",
-   "sourceId": "cined",
-   "source": "CineD",
-   "title": "Samyang AF 28-135mm F2.8 VCM FE – Constant F2.8 Zoom With VCM Autofocus",
-   "names": [
-    "Samyang AF 28-135mm F2.8 VCM",
-    "VCM",
-    "FE"
-   ],
-   "originalTitle": null,
-   "summary": "Samyang has announced the launch details of the AF 28-135mm F2.8 VCM FE, a full-frame Sony E-mount zoom that maintains a maximum aperture of F2.8 throughout its zoom range. It is the company’s first autofocus lens with a voice coil motor, and it uses engineering plastics for key…",
-   "language": "en",
-   "publishedAt": "2026-12-23T12:00:34Z",
-   "topic": "editing",
-   "intent": "news",
-   "medium": "text",
-   "tags": [
-    "장비"
-   ],
-   "quality": 50,
-   "image": {
-    "url": "https://www.cined.com/content/uploads/2026/12/samyang-af-28-135mm-f2-8-vcm-fe-sony-camera-featured-768x432.jpg",
-    "width": 768,
-    "height": 432,
-    "alt": "Samyang AF 28-135mm F2.8 VCM FE – Constant F2.8 Zoom With VCM Autofocus",
-    "credit": "CineD"
-   },
-   "videoUrl": null,
    "relatedLinks": [],
    "event": null
   },
@@ -6585,9 +6562,9 @@
    "tags": [],
    "quality": 80,
    "image": {
-    "url": "https://i3.ytimg.com/vi/ft5BbzNbeqc/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/ft5BbzNbeqc/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Deleting Files from Blackmagic Cloud",
     "credit": "Blackmagic Design"
    },
@@ -6704,9 +6681,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i1.ytimg.com/vi/LBAOxETOE70/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/LBAOxETOE70/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Introducing The Loop: Real-World Reinforcement Learning at Fleet Scale",
     "credit": "Figure"
    },
@@ -6833,9 +6810,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i1.ytimg.com/vi/tOXtT5zwQAw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/tOXtT5zwQAw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "back number – LIVE Blu-ray & DVD “Grateful Yesterdays Tour 2026” at NISSAN STADIUMドキュメンタリーティザー",
     "credit": "back number"
    },
@@ -7009,9 +6986,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i2.ytimg.com/vi/iHkPXUA0TsI/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/iHkPXUA0TsI/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "OFFICIAL HIGE DANDISM DOME TOUR 2027-2028",
     "credit": "OFFICIAL HIGE DANDISM"
    },
@@ -7262,9 +7239,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/ZIi9I4G7Lok/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/ZIi9I4G7Lok/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "UNSTAGED to CENTRAL27 | Kvi Baba - Friends, Family & God～BPM / THE FIRST TAKE",
     "credit": "THE FIRST TAKE"
    },
@@ -7324,9 +7301,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i1.ytimg.com/vi/xtUWuWIpAkk/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/xtUWuWIpAkk/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Behind the Scenes with Blackmagic URSA Cine 17K 65 and Foreigner Live",
     "credit": "Blackmagic Design"
    },
@@ -7353,9 +7330,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/6b6LZpB9D_s/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/6b6LZpB9D_s/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "π₁ preparing a dish of seasoned roasted vegetables (at 4x speed)",
     "credit": "Physical Intelligence"
    },
@@ -7411,9 +7388,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i4.ytimg.com/vi/GqeLjYCdS6E/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/GqeLjYCdS6E/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "π₁ dialing in espresso",
     "credit": "Physical Intelligence"
    },
@@ -7440,9 +7417,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/BSkw7M7VvqM/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/BSkw7M7VvqM/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "π₁ preparing packaged kits",
     "credit": "Physical Intelligence"
    },
@@ -7469,9 +7446,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/4XQxdyU71dk/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/4XQxdyU71dk/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "π₁ assembling a wire harness",
     "credit": "Physical Intelligence"
    },
@@ -7501,9 +7478,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i1.ytimg.com/vi/4-RioE5w_tM/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/4-RioE5w_tM/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "π₁: Expanding the Horizon of Physical Autonomy",
     "credit": "Physical Intelligence"
    },
@@ -7585,9 +7562,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/DDfCKuSq8SY/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/DDfCKuSq8SY/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Is This Even A Documentary?",
     "credit": "Thomas Flight"
    },
@@ -7797,9 +7774,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/icy5PYYiqi8/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/icy5PYYiqi8/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Atlas Doing End-to-End Work at HMGMA | Boston Dynamics",
     "credit": "Boston Dynamics"
    },
@@ -7861,9 +7838,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/iJWmDOh2nqs/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/iJWmDOh2nqs/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "POTATO - เพลิดเพลิน (LOOP) / THE FIRST TAKE",
     "credit": "THE FIRST TAKE"
    },
@@ -7925,9 +7902,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i2.ytimg.com/vi/-TkhdmSV7L0/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/-TkhdmSV7L0/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "How to Stream from Blackmagic URSA Cine Cameras",
     "credit": "Blackmagic Design"
    },
@@ -7984,9 +7961,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/dAGfdmZ6ZuY/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/dAGfdmZ6ZuY/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Spot at Kia Georgia | Boston Dynamics",
     "credit": "Boston Dynamics"
    },
@@ -8049,9 +8026,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i1.ytimg.com/vi/HnZOUH0GvPo/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/HnZOUH0GvPo/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "back number – LIVE Blu-ray & DVD『back number “Grateful Yesterdays Tour 2026” at NISSAN STADIUM』ティザー",
     "credit": "back number"
    },
@@ -8080,9 +8057,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/iEa9aACDL7Q/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/iEa9aACDL7Q/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Breaking The Rules Of Cinematography: The French Connection",
     "credit": "In Depth Cine"
    },
@@ -8146,9 +8123,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i4.ytimg.com/vi/3u91a8G_oCs/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/3u91a8G_oCs/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Official髭男dism - Make Me Wonder [Official Live Video]",
     "credit": "OFFICIAL HIGE DANDISM"
    },
@@ -8183,9 +8160,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i1.ytimg.com/vi/xDiYQl0XfYo/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/xDiYQl0XfYo/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "back number - ヒロイン / from『“Grateful Yesterdays Tour 2026 asia” at Taipei Arena』",
     "credit": "back number"
    },
@@ -8212,9 +8189,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/-fgTYV2K5ZQ/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/-fgTYV2K5ZQ/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree RobotSkills: Fully Open-Sourced, Continuously Updated",
     "credit": "Unitree Robotics"
    },
@@ -8358,9 +8335,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i4.ytimg.com/vi/cToEvq_QF-E/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/cToEvq_QF-E/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Figure at F1 Las Vegas Grand Prix",
     "credit": "Figure"
    },
@@ -8422,9 +8399,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i2.ytimg.com/vi/yuoK5OyWQHU/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/yuoK5OyWQHU/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "ASIAN KUNG-FU GENERATION『世界を取り戻せ / Take The World Back Again』Music Video",
     "credit": "ASIAN KUNG-FU GENERATION"
    },
@@ -8571,9 +8548,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i3.ytimg.com/vi/jUTE2gfw7aY/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/jUTE2gfw7aY/mqdefault.jpg",
+    "width": 320,
+    "height": 180,
     "alt": "OFFICIAL HIGE DANDISM - LIVE ARCHIVE STATION",
     "credit": "OFFICIAL HIGE DANDISM"
    },
@@ -8627,9 +8604,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/PnAJyXvmuWs/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/PnAJyXvmuWs/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Everything You Missed at the EditRave 2026 Finale",
     "credit": "This Guy Edits"
    },
@@ -8828,9 +8805,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/N91GvDYCJqo/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/N91GvDYCJqo/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Stretch Celebrates 50 Million | Boston Dynamics",
     "credit": "Boston Dynamics"
    },
@@ -8886,9 +8863,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/DsiIjXHq010/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/DsiIjXHq010/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Does The Odyssey Have Bad Editing?",
     "credit": "Thomas Flight"
    },
@@ -8913,9 +8890,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/QfGNLCojRvM/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/QfGNLCojRvM/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree Embodied Avatar V3.0 Guardian",
     "credit": "Unitree Robotics"
    },
@@ -9174,9 +9151,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/NhCpisjcYuY/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/NhCpisjcYuY/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Out of a Flood - Official Trailer | A Film From Thomas Flight",
     "credit": "Thomas Flight"
    },
@@ -9235,9 +9212,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/AmBIisUOhew/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/AmBIisUOhew/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Can Claude Edit Better Than Me?",
     "credit": "This Guy Edits"
    },
@@ -9262,9 +9239,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i4.ytimg.com/vi/g2WhkpE1tew/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/g2WhkpE1tew/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Tomorrow Reporting for Duty | Boston Dynamics",
     "credit": "Boston Dynamics"
    },
@@ -9293,9 +9270,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/p_XAj-GITys/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/p_XAj-GITys/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "EditRave - Free Online Editing Summit (11/18-12/4)",
     "credit": "This Guy Edits"
    },
@@ -9524,9 +9501,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/BgDiZT6jqzE/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/BgDiZT6jqzE/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Film Editor Reacts to Powerful Short Film from Nigeria",
     "credit": "This Guy Edits"
    },
@@ -9555,9 +9532,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/UZC45Cl6iHk/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/UZC45Cl6iHk/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Can You Edit Like a Pro? EditRave 2026 Challenge",
     "credit": "This Guy Edits"
    },
@@ -9646,9 +9623,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i1.ytimg.com/vi/Lon6aHYwkPw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/Lon6aHYwkPw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Behind the Scenes with Blackmagic URSA Cine 17K 65 and \"Luck My Life\"",
     "credit": "Blackmagic Design"
    },
@@ -9708,9 +9685,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/NL65Awuv8gU/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/NL65Awuv8gU/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Atlas on a Roll | Classical Motor Controls and Whole-Body RL | Boston Dynamics",
     "credit": "Boston Dynamics"
    },
@@ -9768,9 +9745,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/bxHzh63Vtxw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/bxHzh63Vtxw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Why This Shot Works: Crash Zoom",
     "credit": "In Depth Cine"
    },
@@ -9976,9 +9953,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/2Rnz0dxWbZc/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/2Rnz0dxWbZc/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Digital Cinema Cameras Can Look (Almost) Exactly Like Film",
     "credit": "In Depth Cine"
    },
@@ -10003,9 +9980,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/-H0iFbaZdAs/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/-H0iFbaZdAs/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Why The Elizabeth Holmes Doc is so Wild",
     "credit": "Thomas Flight"
    },
@@ -10063,9 +10040,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/AoFwpf43wK0/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/AoFwpf43wK0/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Figure All Hands 2026",
     "credit": "Figure"
    },
@@ -10093,9 +10070,9 @@
    "tags": [],
    "quality": 80,
    "image": {
-    "url": "https://i2.ytimg.com/vi/m_zyxroKhoc/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/m_zyxroKhoc/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Blackmagic URSA Cine 17K 65 ‘Treasure & Dirt’",
     "credit": "Blackmagic Design"
    },
@@ -10122,9 +10099,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/Y3zb4o47yqA/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/Y3zb4o47yqA/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree Introducing: H2-X Kung Fu Legend Guardian",
     "credit": "Unitree Robotics"
    },
@@ -10209,9 +10186,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i4.ytimg.com/vi/GQHx67tzVCo/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/GQHx67tzVCo/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree Introducing: UniUni Intelligent Swarm Control System",
     "credit": "Unitree Robotics"
    },
@@ -10238,9 +10215,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/dP_i7hRvGpE/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/dP_i7hRvGpE/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Machine, Assemble, Repair: How We Build Atlas | Boston Dynamics",
     "credit": "Boston Dynamics"
    },
@@ -10298,9 +10275,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/TxiQMkSvPDM/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/TxiQMkSvPDM/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Why This Shot Works: Dolly Zoom",
     "credit": "In Depth Cine"
    },
@@ -10330,9 +10307,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i1.ytimg.com/vi/HrT7wyNivKU/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/HrT7wyNivKU/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "How to Detect Your ATEM Switcher on MacOS Tahoe",
     "credit": "Blackmagic Design"
    },
@@ -10362,9 +10339,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i2.ytimg.com/vi/-lKRkR5Estw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/-lKRkR5Estw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "How to Download Fairlight Sound Library",
     "credit": "Blackmagic Design"
    },
@@ -10422,9 +10399,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/4whgw2gLBS8/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/4whgw2gLBS8/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "New Hands for Atlas | Boston Dynamics",
     "credit": "Boston Dynamics"
    },
@@ -10480,9 +10457,9 @@
    "tags": [],
    "quality": 80,
    "image": {
-    "url": "https://i1.ytimg.com/vi/pfAh5oQDPDM/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/pfAh5oQDPDM/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "F.02 Decomission",
     "credit": "Figure"
    },
@@ -10511,9 +10488,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i4.ytimg.com/vi/CFS_zU1kWQw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/CFS_zU1kWQw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Inside the Robotics Race | Boston Dynamics x Hyundai Motor Group x Bloomberg Media Studios",
     "credit": "Boston Dynamics"
    },
@@ -10540,9 +10517,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i4.ytimg.com/vi/kIACDwJRdko/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/kIACDwJRdko/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Cinematography Style: Łukasz Żal",
     "credit": "In Depth Cine"
    },
@@ -10569,9 +10546,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i3.ytimg.com/vi/bYkyz9QwqCw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/bYkyz9QwqCw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "The World's Largest-Scale Full-Size Humanoid Robot Real-Time Livestream Performance",
     "credit": "Unitree Robotics"
    },
@@ -10600,9 +10577,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i1.ytimg.com/vi/LAT2RIKjhTo/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/LAT2RIKjhTo/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree Introducing: Unitree Dex5-S Dexterous Hand 22 Degrees of Freedom 1:1 Real-Hand Size",
     "credit": "Unitree Robotics"
    },
@@ -10627,9 +10604,9 @@
    "tags": [],
    "quality": 80,
    "image": {
-    "url": "https://i1.ytimg.com/vi/HuYXf_3TNW8/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/HuYXf_3TNW8/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "30 Home Generalization",
     "credit": "Figure"
    },
@@ -10656,9 +10633,9 @@
    "tags": [],
    "quality": 80,
    "image": {
-    "url": "https://i1.ytimg.com/vi/lJpM_2a1zrE/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/lJpM_2a1zrE/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Helix 2.5 30-Home Generalization",
     "credit": "Figure"
    },
@@ -10686,9 +10663,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i1.ytimg.com/vi/PqOhbaFkYG0/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/PqOhbaFkYG0/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Blackmagic Generation 6 Color Science",
     "credit": "Blackmagic Design"
    },
@@ -10715,9 +10692,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/RlPwCeRcL0o/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/RlPwCeRcL0o/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "How Guy Ritchie Shoots a Film at 3 Budget Levels",
     "credit": "In Depth Cine"
    },
@@ -10745,9 +10722,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i4.ytimg.com/vi/GHySQMMrIa4/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/GHySQMMrIa4/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree General-Purpose Humanoid Foundation Model Fully Upgrade Major Open Source",
     "credit": "Unitree Robotics"
    },
@@ -10777,9 +10754,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i4.ytimg.com/vi/Wi44XLKQ3YA/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/Wi44XLKQ3YA/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "What's New in DaVinci Resolve 21.1",
     "credit": "Blackmagic Design"
    },
@@ -10811,9 +10788,9 @@
    ],
    "quality": 90,
    "image": {
-    "url": "https://i1.ytimg.com/vi/8_fvXRL9VEY/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/8_fvXRL9VEY/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Official髭男dism - スターダスト [Official Live Video]",
     "credit": "OFFICIAL HIGE DANDISM"
    },
@@ -10841,9 +10818,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/qkIJELDgULA/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/qkIJELDgULA/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree Breakthrough: The World’s First Fully Autonomous Humanoid Robot Combat",
     "credit": "Unitree Robotics"
    },
@@ -10868,9 +10845,9 @@
    "tags": [],
    "quality": 80,
    "image": {
-    "url": "https://i2.ytimg.com/vi/QbuIxdvViv4/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/QbuIxdvViv4/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Scaling Compute",
     "credit": "Figure"
    },
@@ -10897,9 +10874,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/1cdw9WcTdyU/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/1cdw9WcTdyU/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "The Real Villain of The Backrooms",
     "credit": "Thomas Flight"
    },
@@ -10926,9 +10903,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/4IxwblL3ctA/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/4IxwblL3ctA/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "The NEW Cinema Camera Dominating The Film Industry",
     "credit": "In Depth Cine"
    },
@@ -10958,9 +10935,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i3.ytimg.com/vi/zSEeZy063t8/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/zSEeZy063t8/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Behind the Scenes with Blackmagic URSA Cine 12K LF and Austin Film Crew",
     "credit": "Blackmagic Design"
    },
@@ -10987,9 +10964,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i4.ytimg.com/vi/O7OkiZfIlS4/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/O7OkiZfIlS4/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree New Robot Preview: “Superman” Breaking the Limits of Humanity",
     "credit": "Unitree Robotics"
    },
@@ -11014,9 +10991,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/qCzMqwP7_ZU/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/qCzMqwP7_ZU/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "The Pros & Cons Of Shooting Handheld",
     "credit": "In Depth Cine"
    },
@@ -11046,9 +11023,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i3.ytimg.com/vi/N-L3bc4y8S8/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/N-L3bc4y8S8/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Behind the Scenes with ATEM Constellation 8K and The United Stand",
     "credit": "Blackmagic Design"
    },
@@ -11076,9 +11053,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i4.ytimg.com/vi/O2JUhpPpn0Y/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/O2JUhpPpn0Y/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Why Horror Is The Last Real Genre Left",
     "credit": "Thomas Flight"
    },
@@ -11105,9 +11082,9 @@
    "tags": [],
    "quality": 70,
    "image": {
-    "url": "https://i1.ytimg.com/vi/Xha2TJ_1C6Q/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/Xha2TJ_1C6Q/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree Super Athlete AS2-W",
     "credit": "Unitree Robotics"
    },
@@ -11134,9 +11111,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/IiNbFPOUrz8/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/IiNbFPOUrz8/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Real-Time Omni-Modal Interaction Driven Whole-Body Mobile Manipulation",
     "credit": "Unitree Robotics"
    },
@@ -11161,9 +11138,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/mtT6fNnAeOE/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/mtT6fNnAeOE/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Indie Vs. Industry: The Grip Gear You Actually Need",
     "credit": "In Depth Cine"
    },
@@ -11192,9 +11169,9 @@
    ],
    "quality": 80,
    "image": {
-    "url": "https://i2.ytimg.com/vi/qVfGSjMxJZs/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/qVfGSjMxJZs/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Setting Up Media Storage in DaVinci Resolve",
     "credit": "Blackmagic Design"
    },
@@ -11226,9 +11203,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i2.ytimg.com/vi/QRyXV3csReA/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/QRyXV3csReA/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "NEO’s Hands",
     "credit": "1X"
    },
@@ -11253,9 +11230,9 @@
    "tags": [],
    "quality": 75,
    "image": {
-    "url": "https://i4.ytimg.com/vi/_WGNMkmvEls/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/_WGNMkmvEls/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Figure 4 years",
     "credit": "Figure"
    },
@@ -11284,9 +11261,9 @@
    ],
    "quality": 75,
    "image": {
-    "url": "https://i1.ytimg.com/vi/P8U_4v8SUOQ/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/P8U_4v8SUOQ/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Unitree Invites You to Witness the 2026 Humanoid Robot Combat Competition",
     "credit": "Unitree Robotics"
    },
@@ -11313,9 +11290,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/QzEnRnBxfMw/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/QzEnRnBxfMw/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Every Film Shot Size Explained",
     "credit": "In Depth Cine"
    },
@@ -11340,9 +11317,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/dluP9Lo5uos/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/dluP9Lo5uos/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "In Praise of Brilliant Voiceover",
     "credit": "Thomas Flight"
    },
@@ -11371,9 +11348,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/nEgfIMgD_N8/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/nEgfIMgD_N8/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Why Camera Tests Are Important",
     "credit": "In Depth Cine"
    },
@@ -11431,9 +11408,9 @@
    ],
    "quality": 85,
    "image": {
-    "url": "https://i4.ytimg.com/vi/kQBWPGYGJkk/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/kQBWPGYGJkk/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "What Movies Lose When They Use \"Blender Cutting\"",
     "credit": "Thomas Flight"
    },
@@ -11525,9 +11502,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i2.ytimg.com/vi/1mfysuwfKUE/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/1mfysuwfKUE/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Why Does \"Most\" Acting Win All The Awards?",
     "credit": "Thomas Flight"
    },
@@ -11584,9 +11561,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i1.ytimg.com/vi/XoRm09Ynx2U/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/XoRm09Ynx2U/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "He Went To Prison For Directing, Then Kept Making Movies",
     "credit": "Thomas Flight"
    },
@@ -11640,9 +11617,9 @@
    "tags": [],
    "quality": 85,
    "image": {
-    "url": "https://i3.ytimg.com/vi/vwUrzKaXyT4/hqdefault.jpg",
-    "width": 480,
-    "height": 360,
+    "url": "https://i.ytimg.com/vi/vwUrzKaXyT4/maxres1.jpg",
+    "width": 1280,
+    "height": 720,
     "alt": "Why Some Movies Feel More Alive",
     "credit": "Thomas Flight"
    },

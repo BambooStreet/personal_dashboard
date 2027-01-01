@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@700&display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <script>
 function load(key, fallback) {
@@ -32,11 +32,12 @@ document.documentElement.dataset.theme = load('theme', 'light');
   overflow-anchor: none; scrollbar-gutter: stable; background: var(--desk-bg);
 }
 :root[data-theme=dark] { color-scheme: dark; }
-@media (min-width: 600px) { :root { --gap: 14px; --edge: 24px; --reserve: 24px; --top: 24px; --low-text: 240px; } }
-@media (min-width: 900px) { :root { --cols: 3; --reserve: 72px; --low: 200px; } }
-@media (min-width: 1200px) { :root { --cols: 4; --side-w: 310px; } }
+@media (min-width: 600px) { :root { --gap: 18px; --edge: 24px; --reserve: 24px; --top: 24px; --low-text: 240px; } }
+@media (min-width: 900px) { :root { --edge: 40px; --reserve: 88px; --top: 40px; --low: 200px; } }
+@media (min-width: 1200px) { :root { --cols: 3; --side-w: 310px; } }
 @media (min-width: 1366px) { :root { --side-w: 340px; } }
-@media (min-width: 1600px) { :root { --cols: 5; --side-w: 360px; } }
+@media (min-width: 1600px) { :root { --side-w: 360px; } }
+@media (min-width: 1800px) { :root { --cols: 4; } }
 @media (min-width: 1920px) { :root { --side-w: 380px; } }
 
 * { box-sizing: border-box; margin: 0; }
@@ -77,16 +78,15 @@ main { padding: var(--top) var(--reserve) 36px var(--edge); }
 /* 피드: 위치와 크기는 layout()이 사진 비율로 계산하므로 로딩 전에도 자리가 잡혀 있다 */
 .feed { position: relative; }
 .card { --on: 0; --open: 0fr; --hit: none; --lines: 3; --title: 1; position: absolute; overflow: hidden; container-type: size; content-visibility: auto; border-radius: 10px; background: var(--desk-rule); color: #fff; cursor: pointer; }
-.card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1 + .04 * var(--on))); transition: transform 300ms ease-out; }
+.card > img { width: 100%; height: 100%; object-fit: cover; filter: saturate(calc(.82 + .18 * var(--on))); transform: scale(calc(1 + .04 * var(--on))); transition: transform 300ms ease-out, filter 300ms ease-out; } /* 출처마다 다른 색감을 눌러 한 화면처럼 보이게 한다 */
 .open { position: absolute; inset: 0; border-radius: inherit; }
 .open:focus-visible { outline-width: 3px; outline-offset: -3px; }
-.cap { position: absolute; inset: auto 0 0; padding: 40px 12px 11px; background: linear-gradient(transparent, rgb(0 0 0 / .66) 44px, rgb(0 0 0 / .8)); pointer-events: none; }
+.cap { position: absolute; inset: auto 0 0; padding: 64px 20px 18px; background: linear-gradient(transparent, rgb(0 0 0 / .62)); pointer-events: none; }
 .cap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgb(0 0 0 / .72) 45%); opacity: var(--on); transition: opacity 250ms ease-out; }
 .cap > * { position: relative; }
-.cap h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--title); overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.cap h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--title); overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .cap p { font-size: 12px; line-height: 1.5; }
-.cap .sub { font-size: 11px; opacity: .85; }
-.plain .cap .sub { font-size: 12px; opacity: 1; }
+.card:not(.plain) .sub { height: calc(18px * var(--on)); opacity: calc(.85 * var(--on)); transition: height 250ms ease-out, opacity 200ms ease-out; } /* 평소에는 제목만 */
 .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .more-wrap { display: grid; grid-template-rows: var(--open); transition: grid-template-rows 250ms ease-out; }
 .detail { min-height: 0; overflow: hidden; opacity: var(--on); transform: translateY(calc(8px * (1 - var(--on)))); pointer-events: var(--hit); transition: opacity 200ms ease-out, transform 200ms ease-out; }
@@ -96,40 +96,29 @@ main { padding: var(--top) var(--reserve) 36px var(--edge); }
 .tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .tools button { min-height: 26px; padding: 0 8px; border: 1px solid; border-radius: 4px; font-size: 11px; font-weight: 500; }
 @media (hover: hover) { .tools button:hover { background: rgb(128 128 128 / .35); } }
-/* 주요 논문: 높이는 줄 수로 정해져 번역해도 그대로다. layout()이 재서 쓴다 */
-.digest { --fg: var(--desk-ink); --mark: var(--desk-event); padding: 42px 18px 12px; container-type: inline-size; content-visibility: visible; background: var(--desk-paper); color: var(--fg); }
-.digest h2 { font: 700 21px/1.42 var(--serif); }
-.digest ol { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: n; }
-.digest li { counter-increment: n; display: grid; grid-template-columns: 20px minmax(0, 1fr); padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); font-size: 13px; line-height: 19px; }
-.digest li::before { content: counter(n); color: var(--mark); font: 700 13px/19px var(--desk-title); }
-.digest li span { height: 38px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 500; overflow-wrap: anywhere; }
-.digest p { display: flex; justify-content: space-between; gap: 10px; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); font-size: 12px; line-height: 18px; white-space: nowrap; }
-.digest p span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.digest p span:last-child { font-weight: 600; }
-@media (hover: hover) { .digest:hover p span:last-child { text-decoration: underline; text-underline-offset: 3px; } }
-/* 글 카드: 사진이 없으면 제목과 본문 첫머리를 잡지 지면처럼 짠다 */
+/* 주요 논문: 평소에는 제목만, 마우스를 올리면 논문 제목이 나온다 */
+.digest ol { max-height: round(down, 100cqh, 24px); margin: 0; padding: 0; overflow: hidden; list-style: none; font-size: 13px; line-height: 24px; }
+.digest li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plain.digest .sub { color: var(--fg); }
+/* 글 카드: 사진이 없으면 제목만 크게 놓고, 본문 첫머리는 마우스를 올리면 나온다 */
 .plain { --fg: var(--desk-ink); --mark: var(--desk-event); background: var(--desk-paper); color: var(--fg); }
-.plain[data-tone="1"] { --fg: #fff6e9; --mark: #f3dfa4; background: #5f6123; }
-.plain[data-tone="2"] { --fg: #fff6e9; --mark: #f0a566; background: #2e201c; }
-:root[data-theme=dark] .plain[data-tone="1"] { background: #4b4d22; }
-:root[data-theme=dark] .plain[data-tone="2"] { background: #332b27; }
-.plain .cap { inset: 0; display: flex; flex-direction: column; padding: 42px 18px 12px; background: none; }
-.plain .cap::before, .card:not(.plain, .digest) :is(.kind, .sub span) { display: none; }
-.plain .cap h2 { flex: none; font: 700 21px/1.42 var(--serif); letter-spacing: -.01em; word-break: keep-all; -webkit-line-clamp: 5; }
+:root[data-theme=dark] .plain { background: #242224; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
+.plain .cap { inset: 0; display: flex; flex-direction: column; padding: 58px 26px 16px; background: none; }
+.plain .cap::before, .card:not(.plain) :is(.kind, .sub span) { display: none; }
+.plain .cap h2 { flex: none; font: 500 27px/1.42 var(--serif); letter-spacing: -.01em; word-break: keep-all; -webkit-line-clamp: 4; }
 .plain .more-wrap { order: 1; flex: 1; min-height: 0; margin-top: 8px; display: block; container-type: size; }
-.plain .detail { overflow: visible; opacity: 1; transform: none; pointer-events: none; }
+.plain .detail { overflow: visible; transform: none; pointer-events: none; }
 .plain .meta { display: none; }
 .plain .summary { display: block; margin: 0; font-size: 13px; line-height: 1.6; max-height: round(down, 100cqh, 1lh); opacity: .78; }
-.plain .sub { order: 2; flex: none; display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); color: rgb(from var(--fg) r g b / calc(1 - var(--on))); transition: color 150ms; }
+.plain .sub { order: 2; flex: none; display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 9px; color: rgb(from var(--fg) r g b / calc(1 - var(--on))); transition: color 150ms; }
 .plain .acts { position: absolute; top: calc(100% + 12px); left: 0; right: 0; margin: 0 -6px; opacity: var(--on); pointer-events: var(--hit); transition: opacity 200ms; }
 .plain .acts > * { color: inherit; }
 .plain.more .text { max-height: 100cqh; pointer-events: auto; }
 .plain.more .summary { max-height: none; }
 .plain.more .body { margin-top: 0; }
 .plain .mark { filter: none !important; }
-@container (max-height: 255px) { .plain .cap h2 { -webkit-line-clamp: 4; } }
-@container (max-height: 225px) { .plain .cap h2 { -webkit-line-clamp: 3; } }
-.kind { position: absolute; top: 14px; left: 18px; color: var(--mark); font: 700 12px/1 var(--desk-title); letter-spacing: .06em; }
+@container (max-height: 275px) { .plain .cap h2 { -webkit-line-clamp: 3; } }
+.kind { position: absolute; top: 28px; left: 26px; color: var(--mark); font: 700 12px/1 var(--desk-title); letter-spacing: .06em; }
 .acts { margin: 6px -6px -6px; display: flex; justify-content: space-between; }
 .acts > * { min-height: 28px; padding: 0 6px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; color: #fff; font-size: 12px; font-weight: 500; text-decoration: none; transition: background-color 120ms, transform 120ms; }
 .acts > :active { transform: translateY(1px); }
@@ -295,20 +284,14 @@ dialog .bar i { margin-left: 46px; }
 @media (max-width: 599px) {
   main { padding-bottom: 76px; }
   .card { --title: 2; }
-  .cap { padding: 32px 10px 9px; }
+  .cap { padding: 40px 12px 11px; }
   .cap h2 { font-size: 13px; }
   .plain .cap { padding: 38px 13px 10px; }
-  .plain .cap h2 { font-size: 16px; -webkit-line-clamp: 4; }
+  .plain .cap h2 { font-size: 17px; -webkit-line-clamp: 4; }
   @container (max-height: 188px) { .plain .cap h2 { -webkit-line-clamp: 2; } }
   .plain .sub span { display: none; }
-  .kind { left: 13px; }
-  .digest { padding: 38px 13px 10px; }
-  .digest h2 { font-size: 17px; }
-  .digest li { grid-template-columns: 15px minmax(0, 1fr); font-size: 12px; line-height: 17px; }
-  .digest li::before { line-height: 17px; }
-  .digest li span { height: 51px; -webkit-line-clamp: 3; }
-  .digest li:nth-child(n + 5) { display: none; }
-  .digest p span:first-child { display: none; }
+  .kind { top: 14px; left: 13px; }
+  .digest .detail { display: none; }
   #toast { bottom: 72px; }
   #openSide, #rail .wide { display: none; }
   #rail { top: auto; left: 0; width: auto; height: 56px; padding: 0 8px; display: flex; flex-direction: row; gap: 8px; border: 0; border-top: 1.5px solid var(--desk-border); }
@@ -491,7 +474,7 @@ const sourceLink = (item, className) =>
 const plainText = text => text.normalize('NFKC').toLowerCase();
 function markRow(item) {
   const title = el('h3', { textContent: titleOf(item) }), open = el('button', { className: 'open', ariaLabel: `${titleOf(item)} 자세히 보기` });
-  const thumb = el('div', { className: 'thumb', ariaHidden: 'true' }), video = youtube(item), src = video ? `https://i.ytimg.com/vi/${video}/mqdefault.jpg` : item.image?.url;
+  const thumb = el('div', { className: 'thumb', ariaHidden: 'true' }), video = youtube(item), src = video && !item.image?.url.includes('/maxres') ? `https://i.ytimg.com/vi/${video}/mqdefault.jpg` : item.image?.url.replace('/maxres', '/mq');
   const letter = () => thumb.replaceChildren(item.source[0]);
   src ? thumb.append(el('img', { alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', onerror: letter, src })) : letter();
   const mark = markButton(item, 'mark'), remove = mark.onclick;
@@ -659,21 +642,35 @@ const TOPICS = { 'physical-ai': 'Physical AI', jpop: '일본 음악', editing: '
 const KINDS = { text: 'ARTICLE', video: 'VIDEO', image: 'PHOTO' };
 const ago = item => item.publishedAt ? ` · ${timeAgo(new Date(item.publishedAt))}` : '';
 const youtube = item => item.videoUrl?.match(/youtube\.com\/watch\?v=([\w-]{11})/)?.[1];
-let feed, rank, papers, isPaper, cards = [], plainCount = 0;
+let feed, rank, papers, isPaper, cards = [];
 
 // 로딩 전에 정해지는 세로 / 가로 비율. 같은 글은 늘 같은 모양이다
-function ratioOf({ id, image, medium, title }) {
+function ratioOf({ id, image, medium, title = '' }) {
   const pick = (...list) => list[[...id].reduce((n, c) => (n * 31 + c.charCodeAt()) >>> 0, 7) % list.length];
-  if (!image) return Math.min(1.05, .62 + title.length / 300);
-  if (medium === 'video') return pick(.62, .74);
-  return Math.min(1.4, Math.max(image.width ? image.height / image.width : 0, pick(.7, .85, 1.05)));
+  if (!image) return Math.min(.8, .5 + title.length / 400);
+  // 영상 장면은 잘려도 괜찮지만, 글에 딸린 그림은 글자가 있을 수 있어 원래 비율을 따른다
+  if (medium === 'video' || !image.width) return pick(.66, .82, 1);
+  return Math.min(1.1, Math.max(.6, image.height / image.width));
+}
+// 영상 장면의 위아래나 양옆 검은 띠만큼 확대해 띠를 카드 밖으로 밀어낸다
+function trimBars(img) {
+  const size = 90, canvas = el('canvas', { width: size, height: size }), context = canvas.getContext('2d', { willReadFrequently: true });
+  context.drawImage(img, 0, 0, size, size);
+  const { data } = context.getImageData(0, 0, size, size);
+  const dark = at => { for (let i = 0; i < size; i++) { const p = at(i) * 4; if (Math.max(data[p], data[p + 1], data[p + 2]) > 28) return false; } return true; };
+  const count = line => { let n = 0; while (n < size / 2 && dark(line(n)) && dark(line(size - 1 - n))) n++; return n; };
+  const bar = Math.max(count(y => x => y * size + x), count(x => y => y * size + x));
+  if (bar && bar < 18) img.style.scale = size / (size - 2 * (bar + 1)); // 그보다 두꺼우면 띠가 아니라 어두운 장면이다
 }
 function picture(item, onmissing) {
   const video = youtube(item);
   const img = el('img', { alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer', onerror: onmissing });
-  // 큰 미리보기가 없는 영상은 120px짜리 빈 그림이 오므로 작은 것으로 바꾼다
-  if (video) img.onload = () => { if (img.naturalWidth <= 120) { img.onload = null; img.src = `https://i.ytimg.com/vi/${video}/mqdefault.jpg`; } };
-  img.src = video ? `https://i.ytimg.com/vi/${video}/maxresdefault.jpg` : item.image.url;
+  // 장면이 사라진 영상은 120px짜리 빈 그림이 오므로 작은 썸네일로 바꾼다
+  if (video) {
+    img.crossOrigin = 'anonymous'; // trimBars가 픽셀을 읽는다
+    img.onload = () => { if (img.naturalWidth > 120) trimBars(img); else { img.onload = null; img.src = `https://i.ytimg.com/vi/${video}/mqdefault.jpg`; } };
+  }
+  img.src = item.image.url;
   return img;
 }
 function makeCard(item) {
@@ -694,7 +691,7 @@ function makeCard(item) {
         el('div', { className: 'text' }, el('div', { className: 'body' }, toolRow(item)), summary),
         el('div', { className: 'acts' }, sourceLink(item, ''), more)))),
     mark);
-  const plain = () => { node.classList.add('plain'); node.dataset.tone = plainCount++ % 3; node.querySelector(':scope > img')?.remove(); };
+  const plain = () => { node.classList.add('plain'); node.querySelector(':scope > img')?.remove(); };
   item.image ? node.prepend(picture(item, plain)) : plain();
   const update = () => {
     title.textContent = titleOf(item);
@@ -713,13 +710,14 @@ function digestCard(list) {
   const sources = [...new Set(list.map(paper => paper.source.replace(' Papers', '')))].join(' · ');
   const rows = list.slice(0, 5).map(() => el('span'));
   const open = el('button', { className: 'open', ariaLabel: `주요 논문 ${list.length}편 보기` });
-  const node = el('article', { className: 'card digest' }, open, el('span', { className: 'kind', textContent: 'PAPERS' }), el('h2', { textContent: '주요 논문' }),
-    el('ol', {}, ...rows.map(row => el('li', {}, row))), el('p', {}, el('span', { textContent: sources }), el('span', { textContent: `${list.length}편 모두 보기` })));
+  const node = el('article', { className: 'card plain digest' }, open, el('span', { className: 'kind', textContent: 'RESEARCH' }),
+    el('div', { className: 'cap' }, el('h2', { textContent: `주요 논문 ${list.length}편` }), el('p', { className: 'sub', textContent: sources }),
+      el('div', { className: 'more-wrap' }, el('div', { className: 'detail' }, el('ol', {}, ...rows.map(row => el('li', {}, row)))))));
   const parts = list.map((paper, i) => ({ item: paper, update: () => { if (rows[i]) rows[i].textContent = titleOf(paper); } }));
   const update = () => parts.forEach(part => part.update());
   update();
   node.onclick = () => openDigest({ item, node }, list, sources);
-  return { item, node, parts, update };
+  return { item, node, parts, update, ratio: .55 };
 }
 function renderEnd() {
   if (!feed) return;
@@ -737,11 +735,11 @@ function render(next) {
   queue.clear();
   const titles = new Set([...feed.items, ...bookmarks.values()].map(item => item.title));
   translations = Object.fromEntries(Object.entries(translations).filter(([title]) => titles.has(title)));
-  plainCount = 1; // 바탕색이 '주요 논문'과 겹치지 않게
   const visible = feed.items.filter(item => !isHidden(item)), list = papers(visible).map(x => x.item);
-  cards = rank(visible).map(x => makeCard(x.item));
+  const items = rank(visible).map(x => x.item), lead = items.filter(item => item.image).slice(0, 6); // 첫 화면은 사진으로 열고, 글 카드는 '주요 논문' 하나만 둔다
+  cards = [...lead, ...items.filter(item => !lead.includes(item))].map(makeCard);
   const digest = list.length && digestCard(list);
-  if (digest && !isHidden(digest.item)) cards.unshift(digest);
+  if (digest && !isHidden(digest.item)) cards.splice(3, 0, digest);
   $('feed').replaceChildren(...cards.map(c => c.node));
   lastLayout = '';
   layout();
@@ -795,10 +793,8 @@ function layout() {
 
   const bottoms = Array(cols).fill(0);
   for (const { item, node, ratio } of shown) {
-    const col = bottoms.indexOf(Math.min(...bottoms));
-    Object.assign(node.style, { left: `${col * (width + gap)}px`, top: `${bottoms[col]}px`, width: `${width}px`, height: '' });
-    const height = ratio ? Math.max(low(item.image ? '--low' : '--low-text'), Math.round(width * ratio)) : node.offsetHeight;
-    node.style.height = `${height}px`;
+    const col = bottoms.indexOf(Math.min(...bottoms)), height = Math.max(low(item.image ? '--low' : '--low-text'), Math.round(width * ratio));
+    Object.assign(node.style, { left: `${col * (width + gap)}px`, top: `${bottoms[col]}px`, width: `${width}px`, height: `${height}px` });
     bottoms[col] += height + gap;
   }
   $('feed').style.height = `${Math.max(...bottoms) - gap}px`;

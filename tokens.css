@@ -8,7 +8,7 @@
 }
 /* Proposed dark palette. Preserve photo brightness and white captions. */
 [data-theme="dark"] {
- --desk-bg:#1c1918; --desk-panel:#2b2623; --desk-ink:#fff2dd;
+ --desk-bg:#151413; --desk-panel:#2b2623; --desk-ink:#fff2dd;
  --desk-border:#a58d77; --desk-olive:#c8ce83; --desk-event:#ef902f;
  --desk-paper:#514025; --desk-rule:#766354; --desk-paper-rule:#907452;
  --desk-shadow:3px 4px 0 rgba(0,0,0,.7);

@@ -80,6 +80,17 @@ class Collect(unittest.TestCase):
                          {'url': 'https://a.test/b-768x432.jpg', 'width': 768, 'height': 432})
         self.assertEqual(c.picture('https://a.test/media-library/x.png?id=1&amp;width=2000&amp;height=1500')['url'], 'https://a.test/media-library/x.png?id=1&width=800&height=600')
 
+    def test_video_frame(self):
+        def get(url, sizes={'1': 9_000, '2': 50_000}):
+            return b'x' * sizes[url[-5]]
+        self.assertTrue(c.frame('abcdefghijk', get)['url'].endswith('/abcdefghijk/maxres2.jpg'))
+        self.assertTrue(c.frame('abcdefghijk', lambda url: 1 / 0)['url'].endswith('/mqdefault.jpg'))
+        item = {'id': 'yt:a', 'title': 't', 'source': 's', 'medium': 'video', 'image': None, 'videoUrl': 'https://www.youtube.com/watch?v=abcdefghijk'}
+        c.fill_pictures([item], [], get)
+        again = {**item, 'image': None}
+        c.fill_pictures([again], [item], lambda url: 1 / 0)  # 한 번 고른 장면은 다시 받지 않는다
+        self.assertEqual(again['image'], item['image'])
+
     def test_page_picture(self):
         page = b'<meta property="og:image" content="https://a.test/og.jpg"/><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />'
         get = lambda u: page if u == 'https://b.test/new' else rss(('New', 'https://b.test/new'))

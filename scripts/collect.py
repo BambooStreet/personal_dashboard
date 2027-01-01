@@ -283,15 +283,34 @@ def page_picture(url, get):
     return found if found and web_url(found['url']) else None
 
 
+def frame(video, get):
+    """썸네일에는 큰 글자가 많아 영상 속 장면을 쓴다. 까만 장면은 파일이 아주 작다."""
+    for n in (1, 2, 3):
+        url = f'https://i.ytimg.com/vi/{video}/maxres{n}.jpg'
+        try:
+            if len(get(url)) > 20_000:
+                return {'url': url, 'width': 1280, 'height': 720}
+        except Exception:  # 하나가 없으면 나머지도 없다
+            break
+    return {'url': f'https://i.ytimg.com/vi/{video}/mqdefault.jpg', 'width': 320, 'height': 180}
+
+
 def fill_pictures(items, old, get):
     known = {i['id']: i['image'] for i in old if i['image']}
-    todo = []
+    todo, videos = [], []
     for i in items:
-        if not i['image'] and i['medium'] != 'video' and not i['id'].startswith('arxiv:'):
+        if i['videoUrl'] and 'youtube.com/watch?v=' in i['videoUrl']:
+            if '/maxres' in (known.get(i['id']) or {}).get('url', ''):
+                i['image'] = known[i['id']]
+            else:
+                videos.append(i)
+        elif not i['image'] and i['medium'] != 'video' and not i['id'].startswith('arxiv:'):
             i['image'] = known.get(i['id'])
             if not i['image']:
                 todo.append(i)
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        for i, found in zip(videos, pool.map(lambda i: frame(i['videoUrl'][-11:], get), videos)):
+            i['image'] = {**found, 'alt': i['title'], 'credit': i['source']}
         for i, found in zip(todo, pool.map(lambda i: page_picture(i['canonicalUrl'], get), todo)):
             i['image'] = found and {**found, 'url': web_url(found['url']), 'alt': i['title'], 'credit': i['source']}
 
