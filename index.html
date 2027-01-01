@@ -76,15 +76,17 @@ main { padding: var(--top) var(--reserve) 36px var(--edge); }
 
 /* 피드: 위치와 크기는 layout()이 사진 비율로 계산하므로 로딩 전에도 자리가 잡혀 있다 */
 .feed { position: relative; }
-.card { --on: 0; --open: 0fr; --hit: none; --lines: 3; position: absolute; overflow: hidden; container-type: size; content-visibility: auto; border-radius: 10px; background: var(--desk-rule); color: #fff; cursor: pointer; }
+.card { --on: 0; --open: 0fr; --hit: none; --lines: 3; --title: 1; position: absolute; overflow: hidden; container-type: size; content-visibility: auto; border-radius: 10px; background: var(--desk-rule); color: #fff; cursor: pointer; }
 .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1 + .04 * var(--on))); transition: transform 300ms ease-out; }
 .open { position: absolute; inset: 0; border-radius: inherit; }
 .open:focus-visible { outline-width: 3px; outline-offset: -3px; }
-.cap { position: absolute; inset: auto 0 0; padding: 48px 14px 14px; background: linear-gradient(transparent, rgb(0 0 0 / .68) 48px, rgb(0 0 0 / .85)); pointer-events: none; }
+.cap { position: absolute; inset: auto 0 0; padding: 40px 12px 11px; background: linear-gradient(transparent, rgb(0 0 0 / .66) 44px, rgb(0 0 0 / .8)); pointer-events: none; }
 .cap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgb(0 0 0 / .72) 45%); opacity: var(--on); transition: opacity 250ms ease-out; }
 .cap > * { position: relative; }
-.cap h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.cap h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--title); overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .cap p { font-size: 12px; line-height: 1.5; }
+.cap .sub { font-size: 11px; opacity: .85; }
+.plain .cap .sub { font-size: 12px; opacity: 1; }
 .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .more-wrap { display: grid; grid-template-rows: var(--open); transition: grid-template-rows 250ms ease-out; }
 .detail { min-height: 0; overflow: hidden; opacity: var(--on); transform: translateY(calc(8px * (1 - var(--on)))); pointer-events: var(--hit); transition: opacity 200ms ease-out, transform 200ms ease-out; }
@@ -94,6 +96,17 @@ main { padding: var(--top) var(--reserve) 36px var(--edge); }
 .tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .tools button { min-height: 26px; padding: 0 8px; border: 1px solid; border-radius: 4px; font-size: 11px; font-weight: 500; }
 @media (hover: hover) { .tools button:hover { background: rgb(128 128 128 / .35); } }
+/* 주요 논문: 높이는 줄 수로 정해져 번역해도 그대로다. layout()이 재서 쓴다 */
+.digest { --fg: var(--desk-ink); --mark: var(--desk-event); padding: 42px 18px 12px; container-type: inline-size; content-visibility: visible; background: var(--desk-paper); color: var(--fg); }
+.digest h2 { font: 700 21px/1.42 var(--serif); }
+.digest ol { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: n; }
+.digest li { counter-increment: n; display: grid; grid-template-columns: 20px minmax(0, 1fr); padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); font-size: 13px; line-height: 19px; }
+.digest li::before { content: counter(n); color: var(--mark); font: 700 13px/19px var(--desk-title); }
+.digest li span { height: 38px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 500; overflow-wrap: anywhere; }
+.digest p { display: flex; justify-content: space-between; gap: 10px; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); font-size: 12px; line-height: 18px; white-space: nowrap; }
+.digest p span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.digest p span:last-child { font-weight: 600; }
+@media (hover: hover) { .digest:hover p span:last-child { text-decoration: underline; text-underline-offset: 3px; } }
 /* 글 카드: 사진이 없으면 제목과 본문 첫머리를 잡지 지면처럼 짠다 */
 .plain { --fg: var(--desk-ink); --mark: var(--desk-event); background: var(--desk-paper); color: var(--fg); }
 .plain[data-tone="1"] { --fg: #fff6e9; --mark: #f3dfa4; background: #5f6123; }
@@ -101,7 +114,7 @@ main { padding: var(--top) var(--reserve) 36px var(--edge); }
 :root[data-theme=dark] .plain[data-tone="1"] { background: #4b4d22; }
 :root[data-theme=dark] .plain[data-tone="2"] { background: #332b27; }
 .plain .cap { inset: 0; display: flex; flex-direction: column; padding: 42px 18px 12px; background: none; }
-.plain .cap::before, .card:not(.plain) :is(.kind, .sub span) { display: none; }
+.plain .cap::before, .card:not(.plain, .digest) :is(.kind, .sub span) { display: none; }
 .plain .cap h2 { flex: none; font: 700 21px/1.42 var(--serif); letter-spacing: -.01em; word-break: keep-all; -webkit-line-clamp: 5; }
 .plain .more-wrap { order: 1; flex: 1; min-height: 0; margin-top: 8px; display: block; container-type: size; }
 .plain .detail { overflow: visible; opacity: 1; transform: none; pointer-events: none; }
@@ -131,8 +144,8 @@ main { padding: var(--top) var(--reserve) 36px var(--edge); }
 .card .mark[aria-pressed=true] { opacity: 1; }
 [data-mark] svg { transition: fill 150ms; }
 [data-mark][aria-pressed=true] svg { fill: currentColor; }
-@media (hover: hover) and (pointer: fine) { .card:hover { --on: 1; --open: 1fr; --hit: auto; } }
-.card:has(:focus-visible) { --on: 1; --open: 1fr; --hit: auto; }
+@media (hover: hover) and (pointer: fine) { .card:hover { --on: 1; --open: 1fr; --hit: auto; --title: 3; } }
+.card:has(:focus-visible) { --on: 1; --open: 1fr; --hit: auto; --title: 3; }
 
 #end { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
 #end button { margin-left: 6px; text-decoration: underline; text-underline-offset: 3px; }
@@ -229,6 +242,13 @@ dialog .bar i { margin-left: 46px; }
 .read p { margin-top: 12px; line-height: 1.7; }
 .read .meta { margin-top: 6px; font-size: 12px; color: var(--muted); }
 .read .tools { margin-top: 16px; }
+.papers { margin: 18px 0 0; padding: 0; list-style: none; }
+.papers li { padding: 16px 0; border-top: 1px solid var(--desk-rule); }
+.papers h3 { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.papers p { margin-top: 6px; font-size: 13px; line-height: 1.65; }
+.papers .tools { margin-top: 10px; }
+.papers .tools > * { min-height: 28px; padding: 0 10px; box-shadow: none; font-size: 12px; }
+.papers .tools svg { width: 11px; height: 14px; }
 .read .btns { position: sticky; bottom: 0; padding: 20px 0; display: flex; flex-wrap: wrap; gap: 10px; background: var(--desk-panel); }
 
 ::view-transition { pointer-events: none; } /* 전환 중에도 클릭이 통하게 */
@@ -245,11 +265,21 @@ dialog .bar i { margin-left: 46px; }
 }
 @media (max-width: 599px) {
   main { padding-bottom: 76px; }
+  .card { --title: 2; }
+  .cap { padding: 32px 10px 9px; }
+  .cap h2 { font-size: 13px; }
   .plain .cap { padding: 38px 13px 10px; }
   .plain .cap h2 { font-size: 16px; -webkit-line-clamp: 4; }
   @container (max-height: 188px) { .plain .cap h2 { -webkit-line-clamp: 2; } }
   .plain .sub span { display: none; }
   .kind { left: 13px; }
+  .digest { padding: 38px 13px 10px; }
+  .digest h2 { font-size: 17px; }
+  .digest li { grid-template-columns: 15px minmax(0, 1fr); font-size: 12px; line-height: 17px; }
+  .digest li::before { line-height: 17px; }
+  .digest li span { height: 51px; -webkit-line-clamp: 3; }
+  .digest li:nth-child(n + 5) { display: none; }
+  .digest p span:first-child { display: none; }
   #toast { bottom: 72px; }
   #openSide, #rail .wide { display: none; }
   #rail { top: auto; left: 0; width: auto; height: 56px; padding: 0 8px; display: flex; flex-direction: row; gap: 8px; border: 0; border-top: 1.5px solid var(--desk-border); }
@@ -271,7 +301,7 @@ dialog .bar i { margin-left: 46px; }
   /* 보이는 크기는 그대로 두고 누르는 영역만 넓힌다 */
   .tool::before, .gear::before { content: ""; position: absolute; inset: calc((100% - 44px) / 2); }
   .card .mark { top: 0; right: 0; width: 44px; height: 44px; }
-  .btn, .tools button { min-height: 44px; }
+  .btn, .tools button, .papers .tools > * { min-height: 44px; }
   .tools button { padding: 0 12px; font-size: 12px; }
   #end button { min-height: 44px; }
   .memo { padding-top: 40px; }
@@ -483,8 +513,7 @@ async function translateQueue() {
   save('translations', translations);
 }
 const near = new IntersectionObserver(entries => {
-  for (const { isIntersecting, target } of entries) if (isIntersecting) queue.add(cards.find(c => c.node === target));
-  queue.delete(undefined);
+  for (const { isIntersecting, target } of entries) if (isIntersecting) cards.find(c => c.node === target)?.parts.forEach(part => queue.add(part));
   if (translating) translateQueue();
 }, { rootMargin: '400px' });
 function setTranslating(on) {
@@ -511,7 +540,7 @@ const TOPICS = { 'physical-ai': 'Physical AI', jpop: '일본 음악', editing: '
 const KINDS = { text: 'ARTICLE', video: 'VIDEO', image: 'PHOTO' };
 const ago = item => item.publishedAt ? ` · ${timeAgo(new Date(item.publishedAt))}` : '';
 const youtube = item => item.videoUrl?.match(/youtube\.com\/watch\?v=([\w-]{11})/)?.[1];
-let feed, rank, cards = [], plainCount = 0;
+let feed, rank, papers, isPaper, cards = [], plainCount = 0;
 
 // 로딩 전에 정해지는 세로 / 가로 비율. 같은 글은 늘 같은 모양이다
 function ratioOf({ id, image, medium, title }) {
@@ -555,9 +584,23 @@ function makeCard(item) {
   };
   update();
   const card = { item, node, update, ratio: ratioOf(item) };
+  card.parts = [card];
   node.onclick = e => { if (!e.target.closest('a, button:not(.open)')) openModal(card); };
   node.onpointerleave = () => expand(false);
   return card;
+}
+function digestCard(list) {
+  const item = { id: `papers:${feed.generatedAt.slice(0, 10)}`, sourceId: 'papers', source: '주요 논문' };
+  const sources = [...new Set(list.map(paper => paper.source.replace(' Papers', '')))].join(' · ');
+  const rows = list.slice(0, 5).map(() => el('span'));
+  const open = el('button', { className: 'open', ariaLabel: `주요 논문 ${list.length}편 보기` });
+  const node = el('article', { className: 'card digest' }, open, el('span', { className: 'kind', textContent: 'PAPERS' }), el('h2', { textContent: '주요 논문' }),
+    el('ol', {}, ...rows.map(row => el('li', {}, row))), el('p', {}, el('span', { textContent: sources }), el('span', { textContent: `${list.length}편 모두 보기` })));
+  const parts = list.map((paper, i) => ({ item: paper, update: () => { if (rows[i]) rows[i].textContent = titleOf(paper); } }));
+  const update = () => parts.forEach(part => part.update());
+  update();
+  node.onclick = () => openDigest({ item, node }, list, sources);
+  return { item, node, parts, update };
 }
 function renderEnd() {
   if (!feed) return;
@@ -575,8 +618,11 @@ function render(next) {
   queue.clear();
   const titles = new Set(feed.items.map(item => item.title));
   translations = Object.fromEntries(Object.entries(translations).filter(([title]) => titles.has(title)));
-  plainCount = 0;
-  cards = rank(feed.items.filter(item => !isHidden(item))).map(x => makeCard(x.item));
+  plainCount = 1; // 바탕색이 '주요 논문'과 겹치지 않게
+  const visible = feed.items.filter(item => !isHidden(item)), list = papers(visible).map(x => x.item);
+  cards = rank(visible).map(x => makeCard(x.item));
+  const digest = list.length && digestCard(list);
+  if (digest && !isHidden(digest.item)) cards.unshift(digest);
   $('feed').replaceChildren(...cards.map(c => c.node));
   lastLayout = '';
   layout();
@@ -592,7 +638,7 @@ async function getFeed() {
 async function startFeed() {
   try {
     const [module, data] = await Promise.all([import('./rank.js'), getFeed()]);
-    rank = module.rank;
+    ({ rank, papers, isPaper } = module);
     render(data);
   } catch {
     $('end').replaceChildren('피드를 불러오지 못했어요.', el('button', { className: 'btn', textContent: '다시 시도', onclick: startFeed }));
@@ -605,7 +651,7 @@ async function checkFeed() {
   checked = Date.now();
   const next = await getFeed().catch(() => null);
   if (!next || next.generatedAt <= feed.generatedAt) return;
-  const known = new Set(feed.items.map(item => item.id)), count = next.items.filter(item => !known.has(item.id) && !isHidden(item)).length;
+  const known = new Set(feed.items.map(item => item.id)), count = next.items.filter(item => !known.has(item.id) && !isHidden(item) && !isPaper(item)).length;
   if (!count) return;
   $('fresh').textContent = `새 글 ${count}개`;
   $('fresh').hidden = false;
@@ -630,8 +676,10 @@ function layout() {
 
   const bottoms = Array(cols).fill(0);
   for (const { item, node, ratio } of shown) {
-    const col = bottoms.indexOf(Math.min(...bottoms)), height = Math.max(low(item.image ? '--low' : '--low-text'), Math.round(width * ratio));
-    Object.assign(node.style, { left: `${col * (width + gap)}px`, top: `${bottoms[col]}px`, width: `${width}px`, height: `${height}px` });
+    const col = bottoms.indexOf(Math.min(...bottoms));
+    Object.assign(node.style, { left: `${col * (width + gap)}px`, top: `${bottoms[col]}px`, width: `${width}px`, height: '' });
+    const height = ratio ? Math.max(low(item.image ? '--low' : '--low-text'), Math.round(width * ratio)) : node.offsetHeight;
+    node.style.height = `${height}px`;
     bottoms[col] += height + gap;
   }
   $('feed').style.height = `${Math.max(...bottoms) - gap}px`;
@@ -692,6 +740,26 @@ function openModal({ item, node }) {
     el('div', { className: 'btns' }, sourceLink(item, 'btn'),
       ...item.relatedLinks.map(({ label, url }) => el('a', { className: 'btn', href: url, target: '_blank', rel: 'noopener', textContent: label })),
       markButton(item, 'btn', '북마크'), el('button', { className: 'btn', textContent: '닫기', onclick: close }))));
+  showModal(node);
+}
+function openDigest({ item, node }, list, sources) {
+  const close = () => $('modal').close(), when = new Date(feed.generatedAt).toLocaleDateString('ko-KR');
+  const linkTo = ({ label, url }) => el('a', { className: 'btn', href: url, target: '_blank', rel: 'noopener', textContent: label });
+  $('read').classList.add('wide');
+  $('read').replaceChildren(el('div', {},
+    el('h2', { id: 'modalTitle', textContent: '주요 논문' }),
+    el('p', { className: 'meta', textContent: `${sources}에서 관심 주제에 맞춰 고른 ${list.length}편 · ${when}` }),
+    el('ol', { className: 'papers' }, ...list.map(paper => el('li', {},
+      el('h3', { textContent: titleOf(paper) }),
+      ...(titleOf(paper) === paper.title ? [] : [el('p', { className: 'meta', textContent: `원제: ${paper.title}`, lang: paper.language })]),
+      el('p', { className: 'meta', textContent: [paper.source + ago(paper), ...paper.tags].join(' · ') }),
+      el('p', { textContent: paper.summary, lang: paper.language }),
+      el('div', { className: 'tools' }, sourceLink(paper, 'btn'), ...paper.relatedLinks.map(linkTo), markButton(paper, 'btn', '북마크'))))),
+    el('div', { className: 'btns' }, el('button', { className: 'btn', textContent: '오늘은 숨기기', onclick: () => { close(); hide('items', item.id, '주요 논문을 오늘은 숨겼어요'); } }),
+      el('button', { className: 'btn', textContent: '닫기', onclick: close }))));
+  showModal(node);
+}
+function showModal(node) {
   $('modal').onclose = () => {
     $('read').replaceChildren();
     node.querySelector('.open').focus({ preventScroll: true });

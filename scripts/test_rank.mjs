@@ -1,7 +1,7 @@
 // node --test scripts/test_rank.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SETTINGS, rank, tally } from '../rank.js';
+import { SETTINGS, papers, rank, tally } from '../rank.js';
 
 const NOW = Date.parse('2027-01-01T03:00:00Z');
 const make = (n, more) => Array.from({ length: n }, (_, i) => ({
@@ -23,7 +23,16 @@ test('후보가 충분하면 목표 비율에 가깝다', t => {
   assert.ok(runs(top, 'sourceId') === 1 && runs(top, 'topic') <= 2);
 });
 
-test('논문이 쏟아져도 상단을 도배하지 않는다', () => {
+test('논문은 피드에서 빠지고 점수순으로 따로 묶인다', () => {
+  const list = make(15, { sourceId: 'arxiv', tags: ['VLA'] }).map((x, i) => ({ ...x, id: `arxiv:${i}`, quality: i === 7 ? 95 : 70 }));
+  assert.equal(rank([...list, ...full], NOW).filter(x => x.item.id.startsWith('arxiv:')).length, 0);
+  const top = papers([...full, ...list], NOW);
+  assert.equal(top.length, SETTINGS.papers);
+  assert.equal(top[0].item.id, 'arxiv:7');
+  assert.deepEqual(papers(full, NOW), []);
+});
+
+test('한 출처가 쏟아져도 상단을 도배하지 않는다', () => {
   const flood = make(300, { tags: ['VLA', 'manipulation'], quality: 95 }).map(x => ({ ...x, id: 'f' + x.id + x.publishedAt, sourceId: 'arxiv' }));
   const top = rank([...flood, ...full.filter(x => x.topic !== 'physical-ai')], NOW).slice(0, 20);
   assert.ok(top.filter(x => x.item.sourceId === 'arxiv').length <= 9);

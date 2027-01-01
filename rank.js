@@ -9,6 +9,7 @@ export const SETTINGS = {
   halfLife: { news: 5, magazine: 45, inspiration: 30 }, // 일
   minQuality: 50,
   limit: 120,
+  papers: 10,                                          // '주요 논문' 카드에 담을 편수
   base: { 'physical-ai': 45, jpop: 30, editing: 40, film: 45, discovery: 50 },
   tags: {
     VLA: 40, manipulation: 15, 'world-model': 15, tactile: 10, humanoid: 10, 'sim-to-real': 5, funding: -25,
@@ -27,12 +28,19 @@ export function score(item, now, s = SETTINGS) {
   return { interest, fresh, quality: item.quality, total: interest * s.weight.interest + fresh * s.weight.fresh + item.quality * s.weight.quality };
 }
 
+const byScore = (a, b) => b.why.total - a.why.total || (b.item.publishedAt ?? '').localeCompare(a.item.publishedAt ?? '') || (a.item.id < b.item.id ? -1 : 1);
+
+// 논문은 글만 있어 피드를 채워 버리므로 카드 하나로 따로 묶는다
+export const isPaper = item => item.id.startsWith('arxiv:');
+export const papers = (items, now = Date.now(), s = SETTINGS) =>
+  items.filter(isPaper).map(item => ({ item, why: score(item, now, s) })).sort(byScore).slice(0, s.papers);
+
 /** 점수순 후보에 주제·목적·매체 균형을 더해 배치한다. 같은 입력과 날짜면 결과가 같다. */
 export function rank(items, now = Date.now(), s = SETTINGS) {
   const left = [...new Map(items.map(item => [item.id, item])).values()]
-    .filter(item => item.quality >= s.minQuality)
+    .filter(item => item.quality >= s.minQuality && !isPaper(item))
     .map(item => ({ item, why: score(item, now, s) }))
-    .sort((a, b) => b.why.total - a.why.total || (b.item.publishedAt ?? '').localeCompare(a.item.publishedAt ?? '') || (a.item.id < b.item.id ? -1 : 1));
+    .sort(byScore);
   const out = [];
   while (left.length && out.length < s.limit) {
     const recent = out.slice(1 - WINDOW).map(x => x.item), last = recent.at(-1);
