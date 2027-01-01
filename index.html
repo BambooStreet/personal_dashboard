@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Desk</title>
+<meta name="theme-color" content="#fff6e9">
 <link rel="icon" href="assets/mac.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <script>
 function load(key, fallback) {
@@ -604,6 +606,7 @@ let theme = root.dataset.theme;
 function setTheme() {
   root.dataset.theme = theme;
   $('theme').ariaPressed = String(theme === 'dark');
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--desk-bg').trim(); // 앱 창 제목 표시줄
 }
 setTheme();
 $('theme').onclick = () => {
@@ -612,6 +615,9 @@ $('theme').onclick = () => {
   if (still.matches || !document.startViewTransition) setTheme();
   else document.startViewTransition(setTheme);
 };
+
+// 설치와 오프라인 (파일을 직접 연 경우에는 지원되지 않는다)
+if (location.protocol !== 'file:') navigator.serviceWorker?.register('sw.js');
 </script>
 </body>
 </html>
