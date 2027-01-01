@@ -4,169 +4,323 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Desk</title>
+<link rel="icon" href="assets/mac.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="tokens.css">
+<script>
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch { return false; }
+}
+// 첫 화면이 깜빡이지 않도록 그리기 전에 테마와 사이드바 상태를 정한다
+document.documentElement.dataset.theme = load('theme', 'light');
+document.documentElement.dataset.side = innerWidth >= 1200 && load('sidebar') !== 'closed' ? 'docked' : 'rail';
+</script>
 <style>
-/* 수치는 디자인 인계 파일(layout.json) 기준 */
+/* 화면 너비별 기준. 열 수와 간격은 스크립트도 여기서 읽는다 */
+:root {
+  --cols: 2; --gap: 10px; --edge: 16px; --reserve: 16px; --top: 16px; --side-w: 340px; --row: 36px;
+  --muted: color-mix(in srgb, var(--desk-ink) 68%, var(--desk-panel));
+  --hover: color-mix(in srgb, var(--desk-olive) 20%, var(--desk-panel));
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  overflow-anchor: none; scrollbar-gutter: stable; background: var(--desk-bg);
+}
+:root[data-theme=dark] { color-scheme: dark; }
+@media (min-width: 600px) { :root { --gap: 14px; --edge: 24px; --reserve: 24px; --top: 24px; } }
+@media (min-width: 900px) { :root { --cols: 3; --reserve: 72px; } }
+@media (min-width: 1200px) {
+  :root { --cols: 4; --side-w: 310px; --top: 56px; }
+  :root[data-side=docked] { --cols: 3; --reserve: calc(var(--side-w) + 48px); }
+}
+@media (min-width: 1366px) { :root { --side-w: 340px; } }
+@media (min-width: 1600px) { :root { --cols: 5; --side-w: 360px; } :root[data-side=docked] { --cols: 4; } }
+@media (min-width: 1920px) { :root { --side-w: 380px; } }
+
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--desk-bg); color: var(--desk-ink); font: 700 18px/1.2 var(--desk-ui); }
-button { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+body { min-height: 100dvh; background: var(--desk-bg); color: var(--desk-ink); font: 400 14px/1.4 var(--desk-ui); }
+button, .btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+a { color: inherit; }
 ul { list-style: none; padding: 0; }
 img, svg { display: block; }
-svg { fill: none; stroke: currentColor; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 :focus-visible { outline: 2px solid var(--desk-event); outline-offset: 2px; }
+:root[data-theme=dark] .ink { filter: brightness(0) invert(.94); }
 
-header { height: 42px; border-bottom: 1.5px solid var(--desk-border); background: var(--desk-bg); }
-header > div { max-width: 1440px; margin: auto; padding: 0 19px 0 20px; display: flex; align-items: flex-start; gap: min(32.4px, 20vw - 45px); white-space: nowrap; font: 700 18px/1.2 var(--desk-title); }
-header h1 { margin: 4px auto 0 0; }
-header span { margin-top: 12px; }
-header .gear { margin: 8px 0 0 -2.8px; }
+/* 레트로 버튼: 누르면 내려앉고 그림자가 줄어든다 */
+.btn, .tool { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid var(--desk-border); border-radius: 4px; background: var(--desk-panel); box-shadow: 2px 2px 0 var(--desk-border); transition: background-color 120ms, transform 120ms, box-shadow 120ms; }
+.btn { min-height: 34px; padding: 0 12px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.tool { width: 28px; height: 28px; }
+@media (hover: hover) { .btn:hover, .tool:hover { background: var(--hover); } }
+.btn:active, .tool:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--desk-border); }
 
-main { max-width: 1440px; margin: auto; padding: 56px 24px 36px 22px; display: grid; grid-template-columns: minmax(0, 914fr) minmax(0, 456fr); gap: 24px; align-items: start; }
+[data-tip] { position: relative; }
+@media (hover: hover) {
+  [data-tip]::after { content: attr(data-tip); position: absolute; z-index: 1; right: calc(100% + 8px); top: 50%; padding: 4px 8px; border-radius: 4px; background: var(--desk-ink); color: var(--desk-bg); font: 500 12px/1.4 var(--desk-ui); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(4px, -50%); transition: opacity 150ms, transform 150ms; }
+  [data-tip]:not([aria-expanded=true]):is(:hover, :focus-visible)::after { opacity: 1; transform: translate(0, -50%); }
+}
 
-/* 1px 행 그리드: 시작 행 = y + 1, span = 높이 */
-.feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1px; column-gap: 10px; }
-.card { position: relative; overflow: hidden; border-radius: 8px; color: #fff; }
-.card img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
-.card div { position: absolute; inset: auto 0 0; height: 110px; background: var(--desk-overlay); }
-.card h2, .card p { position: absolute; inset: 48px 16px auto; font-size: 17px; overflow-x: clip; text-overflow: ellipsis; white-space: nowrap; }
-.card p { top: 74px; font-size: 13px; font-weight: 400; }
-.card button { position: absolute; top: 4px; right: 4px; padding: 8px 10px; }
-.card button[aria-pressed=true] svg { fill: currentColor; }
-.hand   { grid-area: 1 / 1 / span 445; }
-.record { grid-area: 456 / 1 / span 223; }
-.night  { grid-area: 1 / 2 / span 263; }
-.live   { grid-area: 274 / 2 / span 405; }
-.camera { grid-area: 1 / 3 / span 390; }
-.dog    { grid-area: 401 / 3 / span 278; }
+header { position: sticky; z-index: 6; top: 0; height: 42px; padding: 0 var(--edge); display: flex; align-items: center; gap: 20px; border-bottom: 1.5px solid var(--desk-border); background: var(--desk-bg); font: 600 15px/1 var(--desk-title); white-space: nowrap; }
+header h1 { margin-right: auto; }
+.gear { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 4px; transition: background-color 120ms, transform 120ms; }
+.gear:active { transform: translateY(1px); }
+@media (hover: hover) { .gear:hover { background: var(--hover); } }
+#openSide { display: none; }
 
-.widgets { display: grid; gap: 22px; min-width: 0; }
-/* 선을 inset 그림자로 그려 안쪽 좌표가 밀리지 않게 한다 */
-.win { position: relative; min-width: 0; border-radius: var(--desk-radius); background: var(--desk-panel); box-shadow: var(--desk-shadow), inset 0 0 0 1.5px var(--desk-border); }
-.win > h2 { position: relative; height: 33px; padding-top: 6px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 12px; border-bottom: 1px solid var(--desk-border); font: 700 19px/1.2 var(--desk-title); }
-.win > h2::before { content: ""; position: absolute; left: 14px; top: 10px; width: 12px; height: 12px; border: 1.5px solid; }
-.win > h2 i { height: 5px; margin: 8px 0 0 36px; border: solid; border-width: 1px 0; }
-.win > h2 i:last-child { margin: 8px 16px 0 0; }
-.cat { position: absolute; z-index: 1; top: -36px; right: 34px; }
+main { padding: var(--top) var(--reserve) 36px var(--edge); }
 
-.todo { min-height: 191px; padding: 2px 22px 9px 24px; }
-.todo li, .todo form { position: relative; height: 45px; display: flex; align-items: center; gap: 16px; }
-.todo li + li::before, .todo form::before { content: ""; position: absolute; inset: 4px 0 auto -2px; height: 1px; background: var(--desk-rule); }
+/* 피드: 위치와 크기는 layout()이 사진 비율로 계산하므로 로딩 전에도 자리가 잡혀 있다 */
+.feed { position: relative; }
+.card { --on: 0; --open: 0fr; --hit: none; --lines: 3; position: absolute; overflow: hidden; container-type: size; content-visibility: auto; border-radius: 10px; background: var(--desk-rule); color: #fff; cursor: pointer; }
+.card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1 + .04 * var(--on))); transition: transform 300ms ease-out; }
+.open { position: absolute; inset: 0; border-radius: inherit; }
+.open:focus-visible { outline-width: 3px; outline-offset: -3px; }
+.cap { position: absolute; inset: auto 0 0; padding: 48px 14px 14px; background: linear-gradient(transparent, rgb(0 0 0 / .79)); pointer-events: none; }
+.cap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgb(0 0 0 / .72) 45%); opacity: var(--on); transition: opacity 250ms ease-out; }
+.cap > * { position: relative; }
+.cap h2 { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.cap p { font-size: 12px; line-height: 1.5; }
+.more-wrap { display: grid; grid-template-rows: var(--open); transition: grid-template-rows 250ms ease-out; }
+.detail { min-height: 0; overflow: hidden; opacity: var(--on); transform: translateY(calc(8px * (1 - var(--on)))); pointer-events: var(--hit); transition: opacity 200ms ease-out, transform 200ms ease-out; }
+.cap .meta { padding-top: 6px; font-size: 11px; opacity: .85; }
+.summary { margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); overflow: hidden; }
+.body { display: none; }
+.acts { margin: 6px -6px -6px; display: flex; justify-content: space-between; }
+.acts > * { min-height: 28px; padding: 0 6px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; color: #fff; font-size: 12px; font-weight: 500; text-decoration: none; transition: background-color 120ms, transform 120ms; }
+.acts > :active { transform: translateY(1px); }
+@media (hover: hover) { .acts > :hover { background: rgb(255 255 255 / .2); } }
+.more .text { max-height: calc(100cqh - 120px); overflow-y: auto; scrollbar-width: thin; }
+.more .summary { display: block; }
+.more .body { display: block; margin-top: 6px; }
+@container (max-height: 340px) { .cap { --lines: 2; } }
+@container (max-height: 260px) { .cap { --lines: 1; } }
+.card .mark { position: absolute; top: 2px; right: 4px; width: 36px; height: 40px; display: grid; place-items: center; opacity: calc(.8 + .2 * var(--on)); filter: drop-shadow(0 0 2px rgb(0 0 0 / calc(.35 + .35 * var(--on)))); transition: opacity 150ms ease-out, filter 150ms ease-out; }
+.card .mark[aria-pressed=true] { opacity: 1; }
+[data-mark] svg { transition: fill 150ms; }
+[data-mark][aria-pressed=true] svg { fill: currentColor; }
+@media (hover: hover) and (pointer: fine) { .card:hover { --on: 1; --open: 1fr; --hit: auto; } }
+.card:has(:focus-visible) { --on: 1; --open: 1fr; --hit: auto; }
+
+/* 레트로 창. 선을 inset 그림자로 그려 안쪽 좌표가 밀리지 않게 한다 */
+.win { position: relative; border-radius: var(--desk-radius); background: var(--desk-panel); color: var(--desk-ink); box-shadow: var(--desk-shadow), inset 0 0 0 1.5px var(--desk-border); }
+.bar { position: relative; flex: none; height: 31px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; border-bottom: 1px solid var(--desk-border); font: 700 15px/1 var(--desk-title); }
+.bar::before { content: ""; position: absolute; left: 13px; top: 10px; width: 10px; height: 10px; border: 1.5px solid; }
+.bar i { height: 5px; margin-left: 33px; border: solid; border-width: 1px 0; }
+.bar i:last-child { margin: 0 14px 0 0; }
+
+/* 사이드바: data-mode는 배치(docked | all | 위젯 하나), 보임 여부는 data-side와 data-open이 정한다 */
+#side { position: fixed; z-index: 4; top: 42px; right: 0; bottom: 0; width: calc(var(--side-w) + 32px); padding: 56px 24px 24px 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s; }
+#side .win + .win { margin-top: 16px; }
+:root:not([data-side=docked]) #side:not([data-open]) { visibility: hidden; opacity: 0; transform: translateX(12px); transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s 180ms; }
+#side[data-mode=docked] { transition-duration: 280ms, 280ms, 0s; }
+:root:not([data-side=docked]) #side[data-mode=docked] { transform: translateX(100%); transition-duration: 280ms, 280ms, 0s; transition-delay: 0s, 0s, 280ms; }
+#side[data-mode=all] { background: var(--desk-bg); border-left: 1.5px solid var(--desk-border); }
+#side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) { top: 50px; right: 56px; bottom: auto; max-height: calc(100dvh - 62px); width: calc(var(--side-w) + 8px); padding: 4px 4px 8px; }
+#side[data-mode=todo] .win:not(#todo), #side[data-mode=upcoming] .win:not(#up), #side[data-mode=memo] .win:not(#note) { display: none; }
+#side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) :is(#fold) { display: none; }
+#side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) .win { margin-top: 0; }
+#fold { position: absolute; top: 20px; right: 24px; }
+.cat { position: absolute; z-index: 1; top: -36px; right: 34px; pointer-events: none; }
+
+#rail { position: fixed; z-index: 5; top: 42px; right: 0; bottom: 0; width: 48px; padding-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; border-left: 1.5px solid var(--desk-border); background: var(--desk-bg); transition: opacity 280ms var(--ease), transform 280ms var(--ease), visibility 0s; }
+#rail button { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 4px; transition: background-color 120ms, transform 120ms; }
+#rail button:active { transform: translateY(1px); }
+#rail button[aria-expanded=true] { background: var(--hover); box-shadow: inset 0 0 0 1.5px var(--desk-border); }
+@media (hover: hover) { #rail button:hover { background: var(--hover); } }
+#rail small { display: none; }
+.badge { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--desk-event); color: #fff; font: 600 10px/16px var(--desk-ui); text-align: center; }
+:root[data-theme=dark] .badge { color: #1c1918; }
+.dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--desk-event); }
+.face { margin-top: auto; width: 45px; height: 34px; overflow: hidden; }
+.face img { width: 72px; height: 34px; max-width: none; }
+
+.todo { padding: 4px 16px 8px; }
+.todo li, .todo form { height: var(--row); display: flex; align-items: center; gap: 10px; }
+.todo li + li, .todo form { border-top: 1px solid var(--desk-rule); }
 .todo li:first-child { padding-right: 36px; }
 .todo form[hidden] { display: none; }
-.todo label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; cursor: pointer; }
-.todo span, .upcoming span { overflow-x: clip; text-overflow: ellipsis; white-space: nowrap; }
-/* 시안의 글자는 체크박스·점 중심보다 조금 위에 있다 */
-.todo span, .todo form input { position: relative; top: -2.7px; }
-.upcoming span { position: relative; top: -2.2px; }
-.todo [type=checkbox] { appearance: none; flex: none; width: 23px; height: 23px; margin: 0; border: 1.5px solid var(--desk-border); border-radius: 3px; cursor: pointer; }
-.todo :checked { border-color: var(--desk-olive); background: var(--desk-olive) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M5 10l4 4 6-10'/%3E%3C/svg%3E"); }
-.todo :checked + span { text-decoration: line-through; }
-.todo form input { flex: 1; min-width: 0; margin-left: 39px; background: none; border: 0; color: inherit; font: inherit; }
-.del { width: 26px; height: 26px; opacity: 0; }
+.todo label { flex: 1; align-self: stretch; min-width: 0; display: flex; align-items: center; gap: 10px; font-weight: 500; cursor: pointer; }
+.todo span { overflow-x: clip; text-overflow: ellipsis; white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 55% / 0 1.5px no-repeat; transition: background-size 250ms ease-out, color 250ms ease-out; }
+.todo [type=checkbox] { appearance: none; flex: none; width: 17px; height: 17px; margin: 0; display: grid; place-items: center; border: 1.5px solid var(--desk-border); border-radius: 3px; cursor: pointer; transition: background-color 150ms, border-color 150ms; }
+.todo [type=checkbox]::before { content: ""; width: 5px; height: 9px; margin-top: -2px; border: solid var(--desk-panel); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform 150ms ease-out; }
+.todo :checked { border-color: var(--desk-olive); background: var(--desk-olive); }
+.todo :checked::before { transform: rotate(45deg); }
+.todo :checked + span { color: var(--muted); background-size: 100% 1.5px; }
+.todo form input { flex: 1; min-width: 0; height: 28px; margin-left: 27px; background: none; border: 0; color: inherit; font: inherit; font-weight: 500; }
+::placeholder { color: var(--muted); opacity: 1; }
+.del { width: 26px; height: 26px; border-radius: 4px; font-size: 16px; opacity: 0; }
 li:hover .del, .del:focus-visible { opacity: 1; }
-@media (hover: none) { .del { opacity: .5; } }
-.add { position: absolute; z-index: 1; top: 40px; right: 22px; width: 26px; height: 26px; display: grid; place-items: center; border: 1.5px solid var(--desk-olive); border-radius: 3px; color: var(--desk-olive); }
+@media (hover: hover) { .del:hover { background: var(--hover); } }
+@media (hover: none) { .del { opacity: .6; } }
+#add { position: absolute; z-index: 1; top: 41px; right: 16px; width: 24px; height: 24px; border-color: var(--desk-olive); box-shadow: 1px 1px 0 var(--desk-olive); color: var(--desk-olive); }
 
-.upcoming { min-height: 152px; padding: 0 22px 14px 60px; }
-.upcoming li { position: relative; height: 46px; display: grid; grid-template-columns: 117fr 198fr 56px; align-items: center; padding-left: 3px; }
+.upcoming { padding: 4px 16px 10px 42px; }
+.upcoming li { position: relative; height: 36px; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; }
 .upcoming li + li { background: linear-gradient(var(--desk-rule), var(--desk-rule)) 0 0 / 100% 1px no-repeat; }
-.upcoming li::before { content: ""; position: absolute; z-index: 1; left: -31px; top: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--desk-event); }
-.upcoming li:not(:last-child)::after { content: ""; position: absolute; left: -25px; top: 50%; width: 2px; height: 100%; background: var(--desk-olive); }
+.upcoming span { overflow-x: clip; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.upcoming span:first-child { font-size: 13px; }
+.upcoming span:last-child { font-size: 12px; font-weight: 600; }
+.upcoming li::before { content: ""; position: absolute; z-index: 1; left: -24px; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--desk-event); }
+.upcoming li:not(:last-child)::after { content: ""; position: absolute; left: -20px; top: 50%; width: 2px; height: 100%; background: var(--desk-olive); }
 .upcoming .empty { display: flex; }
 .upcoming .empty::before { content: none; }
 
-.memo { position: relative; height: 189px; margin: 0 2px; background: var(--desk-paper); border-radius: 0 0 5px 5px; }
-.win:has(.memo) { padding-bottom: 3px; }
-.memo textarea { position: absolute; top: 29px; left: 20px; width: calc(100% - 40px); height: 142px; padding: 0; resize: none; border: 0; color: inherit; font: inherit; line-height: 34px; background: repeating-linear-gradient(var(--desk-paper-rule) 0 1px, transparent 1px 34px) 0 38px no-repeat local; }
-.memo button { position: absolute; z-index: 1; top: 12px; right: 18px; }
-.memo output { position: absolute; top: 14px; right: 49px; font-size: 13px; color: var(--desk-olive); }
+.memo { position: relative; margin: 0 2px; padding: 26px 14px 14px; background: var(--desk-paper); border-radius: 0 0 5px 5px; }
+#note { padding-bottom: 2px; }
+.memo textarea { display: block; width: 100%; height: 112px; padding: 0; resize: none; border: 0; outline: 0; color: inherit; font: inherit; line-height: 28px; background: repeating-linear-gradient(transparent 0 27px, var(--desk-paper-rule) 27px 28px) local; }
+.memo:has(textarea:focus-visible) { outline: 2px solid var(--desk-event); outline-offset: -3px; }
+#memoSave { position: absolute; z-index: 1; top: 2px; right: 8px; width: 32px; height: 28px; display: grid; place-items: center; border-radius: 4px; transition: transform 120ms; }
+#memoSave:active { transform: translateY(1px); }
+.memo output { position: absolute; top: 8px; right: 44px; font-size: 11px; }
 
-/* 피드가 길어져도 헤더와 패널은 제자리에 둔다 */
-@media (min-width: 901px) {
-  header { position: sticky; z-index: 2; top: 0; }
-  .widgets { position: sticky; top: 98px; }
+dialog.win { position: fixed; } /* .win의 relative가 이기면 스크롤한 상태에서 맨 위로 튄다 */
+dialog { inset: 0; margin: auto; width: min(760px, 100vw - 32px); max-height: min(640px, 100dvh - 48px); padding: 0; border: 0; overflow: hidden; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgb(20 17 16 / .6); }
+/* 배경막이 닿지 않는 스크롤바 자리도 같은 색으로 어둡게 */
+:root:has(dialog[open]) { overflow: hidden; background: color-mix(in srgb, rgb(20 17 16) 60%, var(--desk-bg)); }
+dialog .bar { height: 41px; }
+dialog .bar::before { content: none; }
+#modalX { position: absolute; left: 8px; top: 6px; }
+dialog .bar i { margin-left: 46px; }
+.read { overflow-y: auto; overscroll-behavior: contain; margin-bottom: 2px; padding: 20px 20px 0; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; }
+.read > :is(img, video) { width: 100%; max-height: 420px; margin-bottom: 20px; object-fit: cover; border-radius: 4px; }
+.read h2 { font-size: 20px; font-weight: 700; line-height: 1.35; }
+.read p { margin-top: 12px; line-height: 1.7; }
+.read .meta { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.read .lead { font-weight: 500; }
+.read .btns { position: sticky; bottom: 0; padding: 20px 0; display: flex; flex-wrap: wrap; gap: 10px; background: var(--desk-panel); }
+
+::view-transition { pointer-events: none; } /* 전환 중에도 클릭이 통하게 */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
+
+@media (min-width: 900px) {
+  #side[data-mode=all] { right: 48px; }
+  :root:not([data-side=docked]) #side .cat { display: none; }
 }
-@media (max-width: 900px) {
-  body { font-size: 15px; }
-  main { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 40px 16px 20px; }
-  .widgets { order: -1; gap: 17px; }
-  .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; min-height: 750px; align-content: start; }
-  .hand   { grid-area: 1 / 1 / span 270; }
-  .record { grid-area: 279 / 1 / span 172; }
-  .camera { grid-area: 459 / 1 / span 258; }
-  .night  { grid-area: 1 / 2 / span 177; }
-  .live   { grid-area: 186 / 2 / span 265; }
-  .dog    { grid-area: 459 / 2 / span 258; }
-  .card h2 { inset: 62px 10px auto; font-size: 14px; }
-  .card p { inset: 83px 10px auto; font-size: 11px; }
-  .todo { min-height: 148px; padding: 1px 22px 7px 24px; }
-  .todo li, .todo form { height: 35px; }
-  .todo li + li::before, .todo form::before { top: -1px; }
-  .todo span, .todo form input { top: -4.5px; }
-  .upcoming span { top: -4px; }
-  .upcoming { min-height: 121px; padding: 5px 22px 8px 60px; }
-  .upcoming li { height: 36px; grid-template-columns: 82fr 135fr 56px; }
-  .memo { height: 85px; }
-  .memo textarea { top: 12px; height: 61px; padding-right: 32px; line-height: 26px; background: repeating-linear-gradient(var(--desk-paper-rule) 0 1px, transparent 1px 26px) 0 33px no-repeat local; }
-  .memo output { top: auto; bottom: 16px; right: 20px; }
-  /* iOS는 16px 미만 입력창에 포커스하면 화면을 확대한다 */
-  @supports (-webkit-touch-callout: none) { .memo textarea, .todo form input { font-size: 16px; } }
+:root[data-side=docked] #rail { visibility: hidden; opacity: 0; transform: translateX(100%); transition-delay: 0s, 0s, 280ms; }
+@media (max-width: 899px) {
+  #rail { display: none; }
+  #openSide { display: inline-flex; }
+}
+@media (max-width: 599px) {
+  main { padding-bottom: 76px; }
+  #openSide, #rail .wide { display: none; }
+  #rail { top: auto; left: 0; width: auto; height: 56px; padding: 0 8px; display: flex; flex-direction: row; gap: 8px; border: 0; border-top: 1.5px solid var(--desk-border); }
+  #rail button { flex: 1; height: 48px; align-content: center; gap: 2px; }
+  #rail small { display: block; font-size: 11px; line-height: 1.2; }
+  .badge { right: calc(50% - 22px); }
+  .dot { right: calc(50% - 16px); top: 5px; }
+  #side:is([data-mode=todo], [data-mode=upcoming], [data-mode=memo]) { inset: auto 8px 64px; width: auto; max-height: calc(100dvh - 114px); }
+  #side[data-mode=todo] { padding-top: 40px; }
+  :root:not([data-side=docked]) #side:not([data-open]) { transform: translateY(12px); }
+  .read { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 0; }
+  .read > :is(img, video) { max-height: 32dvh; margin-bottom: 0; }
+}
+/* 손가락으로 조작하는 화면: 터치 영역 44px, 입력 글자 16px(iOS 자동 확대 방지) */
+@media (pointer: coarse), (max-width: 599px) {
+  :root { --row: 45px; }
+  .todo li:first-child { padding-right: 44px; }
+  .del, #memoSave { width: 44px; height: 44px; }
+  /* 보이는 크기는 그대로 두고 누르는 영역만 넓힌다 */
+  .tool::before, .gear::before { content: ""; position: absolute; inset: calc((100% - 44px) / 2); }
+  .card .mark { top: 0; right: 0; width: 44px; height: 44px; }
+  .btn { min-height: 44px; }
+  .memo { padding-top: 40px; }
+  .memo output { top: 14px; right: 54px; }
+  .memo textarea, .todo form input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .card > img { transform: none; }
 }
 </style>
 </head>
 <body>
-<header><div>
-  <h1><img src="assets/mac.jpg" width="29" height="32" alt="My Desk"></h1>
+<header>
+  <h1><img class="ink" src="assets/mac.png" width="29" height="32" alt="My Desk"></h1>
   <span id="date"></span><span id="time"></span>
-  <img class="gear" src="assets/settings.jpg" width="25" height="25" alt="">
-</div></header>
+  <button id="openSide" class="tool" aria-label="사이드바 열기" data-tip="사이드바 열기" aria-controls="side"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v14H2zM12 3v14"/></svg></button>
+  <button id="theme" class="gear" aria-label="다크 모드" data-tip="라이트·다크 모드 전환"><img class="ink" src="assets/settings.png" width="25" height="25" alt=""></button>
+</header>
 
-<main>
-  <section class="feed" id="feed" aria-label="매거진 피드"></section>
+<main><section class="feed" id="feed" aria-label="매거진 피드"></section></main>
 
-  <div class="widgets">
-    <section class="win">
-      <img class="cat" src="assets/cat.png" width="96" height="45" alt="">
-      <h2><i></i>TO-DO<i></i></h2>
-      <button class="add" id="add" aria-label="할 일 추가"><svg width="14" height="14" viewBox="0 0 14 14" stroke-width="3"><path d="M7 1v12M1 7h12"/></svg></button>
-      <div class="todo">
-        <ul id="todos"></ul>
-        <form id="todoForm" hidden><input id="todoInput" aria-label="새 할 일" placeholder="할 일을 입력하고 Enter" autocomplete="off"></form>
-      </div>
-    </section>
+<nav id="rail" aria-label="사이드바 도구">
+  <button class="wide" data-show="all" aria-label="전체 펼치기" data-tip="전체 펼치기" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v14H2zM13 3v14M9 7l-3 3 3 3"/></svg></button>
+  <button data-show="todo" aria-label="To-do" data-tip="To-do" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6.500 10l2.500 2.500 4.500-5"/></svg><small>To-do</small><span class="badge" id="badge"></span></button>
+  <button data-show="upcoming" aria-label="Upcoming" data-tip="Upcoming" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v13H3zM3 8h14M7 2v4M13 2v4"/></svg><small>Upcoming</small><span class="dot" id="dot"></span></button>
+  <button data-show="memo" aria-label="Quick Memo" data-tip="Quick Memo" aria-controls="side"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v10l-4 4H3zM17 13h-4v4M6 7h8M6 10h5"/></svg><small>Memo</small></button>
+  <span class="face wide"><img src="assets/cat.png" alt=""></span>
+</nav>
 
-    <section class="win">
-      <h2><i></i>UPCOMING<i></i></h2>
-      <ul class="upcoming" id="upcoming"></ul>
-    </section>
+<aside id="side" data-mode="docked" aria-label="사이드바">
+  <button id="fold" class="tool" aria-label="사이드바 접기" data-tip="사이드바 접기"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+  <section class="win" id="todo">
+    <img class="cat" src="assets/cat.png" width="96" height="45" alt="">
+    <h2 class="bar"><i></i>TO-DO<i></i></h2>
+    <button id="add" class="tool" aria-label="할 일 추가"><svg width="12" height="12" viewBox="0 0 14 14" stroke-width="2.500" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
+    <div class="todo">
+      <ul id="todos"></ul>
+      <form id="todoForm" hidden><input id="todoInput" aria-label="새 할 일" placeholder="할 일을 입력하고 Enter" autocomplete="off"></form>
+    </div>
+  </section>
+  <section class="win" id="up">
+    <h2 class="bar"><i></i>UPCOMING<i></i></h2>
+    <ul class="upcoming" id="upcoming"></ul>
+  </section>
+  <section class="win" id="note">
+    <h2 class="bar"><i></i>QUICK MEMO<i></i></h2>
+    <div class="memo">
+      <output id="memoStatus"></output>
+      <button id="memoSave" aria-label="메모 저장"><img class="ink" src="assets/save.png" width="20" height="20" alt=""></button>
+      <textarea id="memo" aria-label="빠른 메모"></textarea>
+    </div>
+  </section>
+</aside>
 
-    <section class="win">
-      <h2><i></i>QUICK MEMO<i></i></h2>
-      <div class="memo">
-        <output id="memoStatus"></output>
-        <button id="memoSave" aria-label="메모 저장"><img src="assets/save.png" width="23" height="23" alt=""></button>
-        <textarea id="memo" aria-label="빠른 메모"></textarea>
-      </div>
-    </section>
-  </div>
-</main>
+<dialog id="modal" class="win" aria-labelledby="modalTitle">
+  <div class="bar"><button id="modalX" class="tool" aria-label="닫기"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button><i></i>ARTICLE<i></i></div>
+  <div class="read" id="read"></div>
+</dialog>
 
 <script>
+// 예시 콘텐츠. 출처·날짜·본문·링크는 실제 데이터로 바꿔야 한다. ratio = 세로 / 가로, video를 넣으면 모달에서 영상을 보여준다
 const FEED = [
-  ['hand', 'robot-hand', '손끝으로 배우는 로봇', '촉각 센서와 로봇 학습'],
-  ['night', 'night-street', '영화 속의 밤', '빛과 색으로 만든 장면'],
-  ['camera', 'film-camera', '필름의 질감', '아날로그 색감의 비밀'],
-  ['record', 'vinyl', '오늘의 레코드', '다시 듣는 모던 록'],
-  ['live', 'guitarist', '라이브의 온도', '인디 밴드 공연 노트'],
-  ['dog', 'robot-dog', '험지를 걷는 로봇', '보행 제어 연구'],
+  { id: 'hand', photo: 'robot-hand', ratio: 445 / 298, title: '손끝으로 배우는 로봇', sub: '촉각 센서와 로봇 학습',
+    source: 'MIT Robotics', date: '2027-01-01T13:00+09:00', url: 'https://example.com/',
+    summary: '촉각 센서를 활용해 로봇이 다양한 물체를 더 정밀하게 잡도록 학습하는 연구 방법을 소개합니다.',
+    body: '카메라만으로는 알기 어려운 압력과 미끄러짐을 손끝에서 읽어, 무른 과일처럼 다루기 까다로운 물체도 힘을 조절해 쥐는 과정을 다룹니다.' },
+  { id: 'night', photo: 'night-street', ratio: 263 / 298, title: '영화 속의 밤', sub: '빛과 색으로 만든 장면',
+    source: '예시 시네마', date: '2027-01-01T09:00+09:00', url: 'https://example.com/',
+    summary: '가로등과 안개, 젖은 도로의 반사광만으로 밤의 깊이를 만드는 촬영 방식을 장면별로 살펴봅니다.',
+    body: '푸른 그림자에 작은 주황빛을 더해 시선을 모으는 색 설계와, 인물을 실루엣으로 남기는 노출 선택을 함께 정리했습니다.' },
+  { id: 'camera', photo: 'film-camera', ratio: 390 / 298, title: '필름의 질감', sub: '아날로그 색감의 비밀',
+    source: '예시 필름 노트', date: '2026-12-31T18:00+09:00', url: 'https://example.com/',
+    summary: '필름 입자와 부드러운 명부가 만들어 내는 따뜻한 색감을 디지털 작업과 비교하며 설명합니다.',
+    body: '같은 장면을 서로 다른 감도로 촬영했을 때 입자와 대비가 어떻게 달라지는지, 스캔 과정에서 색이 어떻게 바뀌는지도 다룹니다.' },
+  { id: 'live', photo: 'guitarist', ratio: 405 / 298, title: '라이브의 온도', sub: '인디 밴드 공연 노트',
+    source: '예시 라이브 저널', date: '2026-12-30T22:00+09:00', url: 'https://example.com/',
+    summary: '작은 공연장에서 만난 밴드의 무대를 조명과 소리, 관객의 반응을 중심으로 기록했습니다.',
+    body: '앙코르까지 이어진 90분 동안 곡의 순서가 분위기를 어떻게 끌어올렸는지, 현장에서만 들을 수 있었던 편곡을 정리했습니다.' },
+  { id: 'dog', photo: 'robot-dog', ratio: 278 / 298, title: '험지를 걷는 로봇', sub: '보행 제어 연구',
+    source: '예시 로보틱스', date: '2026-12-28T10:00+09:00', url: 'https://example.com/',
+    summary: '바위와 경사가 이어지는 지형에서 네 발 로봇이 균형을 유지하며 걷는 제어 방법을 소개합니다.',
+    body: '시뮬레이션에서 익힌 동작을 실제 지형으로 옮길 때 생기는 차이와, 발이 미끄러졌을 때 자세를 회복하는 전략을 다룹니다.' },
+  { id: 'record', photo: 'vinyl', ratio: 223 / 298, title: '오늘의 레코드', sub: '다시 듣는 모던 록',
+    source: '예시 바이닐', date: '2026-12-20T20:00+09:00', url: 'https://example.com/',
+    summary: '오래된 모던 록 앨범을 레코드로 다시 들으며 달라진 인상과 추천 트랙을 정리했습니다.',
+    body: '면을 뒤집는 순간까지 고려한 곡 배치와, 스트리밍에서는 지나치기 쉬운 낮은 음역의 질감을 이야기합니다.' },
 ];
+// [날짜, 일정명, 중요 여부]: 중요 일정이 3일 안으로 다가오면 아이콘 바에 알림 점을 표시한다
 const EVENTS = [
-  ['2027-01-04', '랩 미팅'],
-  ['2027-01-08', '공연 예매'],
-  ['2027-01-16', '논문 마감'],
+  ['2027-01-04', '랩 미팅', true],
+  ['2027-01-08', '공연 예매', false],
+  ['2027-01-16', '논문 마감', true],
 ];
 
 const $ = id => document.getElementById(id);
@@ -175,29 +329,181 @@ const el = (tag, props, ...children) => {
   node.append(...children);
   return node;
 };
+const root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const animate = (node, frames, duration, easing = 'cubic-bezier(.4, 0, .2, 1)') =>
+  still.matches || node.animate(frames, { duration, easing });
+const pop = node => animate(node, [{}, { transform: 'scale(1.3)' }, {}], 220, 'ease-out');
 
-function load(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+const MARK = '<svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M2 18V2H14V18L8 14Z"/></svg>';
+const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8l6-6M3 2h5v5"/></svg>';
+
+function timeAgo(date, now = new Date()) {
+  const minutes = Math.max(1, Math.floor((now - date) / 6e4));
+  const ago = new Intl.RelativeTimeFormat('ko');
+  if (minutes < 60) return ago.format(-minutes, 'minute');
+  if (minutes < 1440) return ago.format(-Math.floor(minutes / 60), 'hour');
+  if (minutes < 10080) return ago.format(-Math.floor(minutes / 1440), 'day');
+  return date.toLocaleDateString('ko-KR');
 }
-function save(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-  catch { return false; }
+console.assert(timeAgo(new Date(0), new Date(3 * 36e5)) === '3시간 전', 'timeAgo: 시간');
+console.assert(timeAgo(new Date(0), new Date(6 * 864e5)) === '6일 전', 'timeAgo: 일');
+
+// 북마크: 카드와 모달의 버튼이 같은 상태를 보여준다
+const bookmarks = new Set(load('bookmarks', []));
+function markButton(item, className, label = '') {
+  const button = el('button', { className, innerHTML: MARK + label, ariaLabel: `${item.title} 북마크`, ariaPressed: String(bookmarks.has(item.id)) });
+  button.dataset.mark = item.id;
+  button.onclick = () => {
+    bookmarks.has(item.id) ? bookmarks.delete(item.id) : bookmarks.add(item.id);
+    save('bookmarks', [...bookmarks]);
+    document.querySelectorAll(`[data-mark="${item.id}"]`).forEach(b => { b.ariaPressed = String(bookmarks.has(item.id)); });
+    pop(button.firstElementChild);
+  };
+  return button;
 }
+const sourceLink = (item, className) =>
+  el('a', { className, href: item.url, target: '_blank', rel: 'noopener', innerHTML: `원문 보기 ${ARROW}` });
 
 // 피드
-const bookmarks = new Set(load('bookmarks', []));
-for (const [id, photo, title, sub] of FEED) {
-  const mark = el('button', { ariaLabel: `${title} 북마크`, ariaPressed: String(bookmarks.has(id)),
-    innerHTML: '<svg width="16" height="20"><path d="M2 18V2H14V18L8 14Z" stroke-width="1.7" stroke-linejoin="round"/></svg>' });
-  mark.onclick = () => {
-    bookmarks.has(id) ? bookmarks.delete(id) : bookmarks.add(id);
-    mark.ariaPressed = String(bookmarks.has(id));
-    save('bookmarks', [...bookmarks]);
+const cards = FEED.map(item => {
+  const more = el('button', { textContent: '더보기', ariaExpanded: 'false' });
+  const expand = on => {
+    node.classList.toggle('more', on);
+    more.textContent = on ? '접기' : '더보기';
+    more.ariaExpanded = String(on);
   };
-  const img = el('img', { alt: '', src: `assets/${photo}.jpg` });
-  $('feed').append(el('article', { className: `card ${id}` }, img,
-    el('div', {}, el('h2', { textContent: title }), el('p', { textContent: sub })), mark));
+  more.onclick = () => expand(!node.classList.contains('more'));
+  const node = el('article', { className: 'card' },
+    el('img', { alt: '', loading: 'lazy', decoding: 'async', src: `assets/${item.photo}.jpg` }),
+    el('button', { className: 'open', ariaLabel: `${item.title} 자세히 보기` }),
+    el('div', { className: 'cap' },
+      el('h2', { textContent: item.title }), el('p', { textContent: item.sub }),
+      el('div', { className: 'more-wrap' }, el('div', { className: 'detail' },
+        el('p', { className: 'meta', textContent: `${item.source} · ${timeAgo(new Date(item.date))}` }),
+        el('div', { className: 'text' }, el('p', { className: 'summary', textContent: item.summary }), el('p', { className: 'body', textContent: item.body })),
+        el('div', { className: 'acts' }, sourceLink(item, ''), more)))),
+    markButton(item, 'mark'));
+  node.onclick = e => { if (!e.target.closest('a, button:not(.open)')) openModal(item, node); };
+  node.onpointerleave = () => expand(false);
+  return { node, ratio: item.ratio };
+});
+$('feed').append(...cards.map(c => c.node));
+
+let lastLayout;
+function layout(moving) {
+  const css = getComputedStyle(root);
+  const cols = Number(css.getPropertyValue('--cols')), gap = parseFloat(css.getPropertyValue('--gap'));
+  const width = ($('feed').clientWidth - gap * (cols - 1)) / cols;
+  if (lastLayout === (lastLayout = `${cols}/${gap}/${width}`)) return;
+
+  // 스크롤한 상태라면 화면 가운데 카드를 같은 높이에 붙잡아 둔다
+  const before = cards.map(c => c.node.getBoundingClientRect());
+  const fromCenter = r => Math.abs(r.top + r.height / 2 - innerHeight / 2);
+  const held = scrollY > 0 ? before.reduce((best, r, i) => fromCenter(r) < fromCenter(before[best]) ? i : best, 0) : -1;
+
+  const bottoms = Array(cols).fill(0);
+  for (const { node, ratio } of cards) {
+    node.getAnimations().forEach(a => a.cancel());
+    const col = bottoms.indexOf(Math.min(...bottoms)), height = Math.round(width * ratio);
+    Object.assign(node.style, { left: `${col * (width + gap)}px`, top: `${bottoms[col]}px`, width: `${width}px`, height: `${height}px` });
+    bottoms[col] += height + gap;
+  }
+  $('feed').style.height = `${Math.max(...bottoms) - gap}px`;
+  if (held >= 0) scrollBy({ top: cards[held].node.getBoundingClientRect().top - before[held].top, behavior: 'instant' });
+  if (!moving) return;
+  // shortcut: 모든 카드의 크기를 직접 애니메이션한다, 카드가 수백 장이 되면 화면 안의 카드만 움직이게 바꾼다
+  const box = $('feed').getBoundingClientRect();
+  cards.forEach(({ node }, i) => {
+    const r = before[i];
+    animate(node, [{ left: `${r.left - box.left}px`, top: `${r.top - box.top}px`, width: `${r.width}px`, height: `${r.height}px` }, {}], 280);
+  });
 }
+
+// 사이드바. preference는 사용자가 직접 고른 상태만 담고, 창이 좁아져 접힐 때는 바꾸지 않는다
+const wide = matchMedia('(min-width: 1200px)');
+let preference = load('sidebar', 'open');
+let overlay = null; // null | 'all' | 'todo' | 'upcoming' | 'memo'
+function syncSide(moving) {
+  const docked = wide.matches && preference !== 'closed';
+  if (docked) overlay = null;
+  const fromOverlay = docked && $('side').hasAttribute('data-open');
+  if (docked || overlay) $('side').dataset.mode = docked ? 'docked' : overlay;
+  $('side').toggleAttribute('data-open', Boolean(overlay));
+  root.dataset.side = docked ? 'docked' : 'rail';
+  for (const button of document.querySelectorAll('[data-show]')) button.ariaExpanded = String(overlay === button.dataset.show);
+  $('openSide').ariaExpanded = String(overlay === 'all');
+  if (fromOverlay) animate($('side'), [{ opacity: 0, transform: 'translateX(60px)' }, {}], 280);
+  layout(moving);
+}
+function setPreference(value) {
+  preference = value;
+  save('sidebar', value);
+  syncSide(true);
+}
+function show(name) {
+  overlay = overlay === name ? null : name;
+  syncSide();
+}
+function closeOverlay() {
+  const opener = innerWidth >= 600 && innerWidth < 900 ? $('openSide') : document.querySelector(`[data-show="${overlay}"]`);
+  const hadFocus = $('side').contains(document.activeElement);
+  show(null);
+  if (hadFocus) opener.focus();
+}
+document.querySelectorAll('[data-show]').forEach(button => {
+  button.onclick = () => {
+    if (button.dataset.show === 'all' && wide.matches) { setPreference('open'); $('fold').focus(); }
+    else show(button.dataset.show);
+  };
+});
+$('openSide').onclick = () => show('all');
+$('fold').onclick = () => {
+  if (overlay) return closeOverlay();
+  setPreference('closed');
+  document.querySelector('[data-show=all]').focus();
+};
+wide.onchange = () => { overlay = null; syncSide(); };
+new ResizeObserver(() => layout()).observe($('feed'));
+addEventListener('resize', () => layout()); // 피드 너비는 같고 열 수만 바뀌는 구간이 있다
+syncSide();
+
+// 바깥 클릭은 임시 창만 닫고 아래 카드로 전달하지 않는다. 글자를 드래그하다 밖에서 놓은 경우는 제외
+let pressed;
+addEventListener('pointerdown', e => { pressed = e.target; }, true);
+addEventListener('click', e => {
+  const inside = node => node.closest?.('#side, #rail, header, dialog');
+  if (!overlay || !e.detail || inside(e.target) || inside(pressed)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  closeOverlay();
+}, true);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.isComposing && !e.defaultPrevented && overlay && !$('modal').open) closeOverlay();
+});
+
+// 상세 모달: 포커스 가두기와 Esc는 dialog 요소가 처리한다
+function openModal(item, card) {
+  const media = item.video ? el('video', { src: item.video, controls: true, poster: `assets/${item.photo}.jpg` })
+    : el('img', { src: `assets/${item.photo}.jpg`, alt: '' });
+  const close = el('button', { className: 'btn', textContent: '닫기', onclick: () => $('modal').close() });
+  const date = new Date(item.date);
+  $('read').replaceChildren(media, el('div', {},
+    el('h2', { id: 'modalTitle', textContent: item.title }),
+    el('p', { className: 'meta', textContent: `${item.source} · ${date.toLocaleDateString('ko-KR')} (${timeAgo(date)})` }),
+    el('p', { className: 'lead', textContent: item.summary }),
+    el('p', { textContent: item.body }),
+    el('div', { className: 'btns' }, sourceLink(item, 'btn'), markButton(item, 'btn', '북마크'), close)));
+  $('modal').onclose = () => {
+    $('read').replaceChildren();
+    card.querySelector('.open').focus({ preventScroll: true });
+  };
+  $('modal').showModal();
+  $('read').scrollTop = 0;
+  animate($('modal'), [{ opacity: 0, transform: 'translateY(8px)' }, {}], 200);
+}
+$('modalX').onclick = () => $('modal').close();
+$('modal').onclick = e => { if (e.target === $('modal') && pressed === $('modal')) $('modal').close(); };
 
 // 할 일
 const todos = load('todos', [
@@ -206,12 +512,22 @@ const todos = load('todos', [
   { text: '공연 티켓 예매', done: false },
   { text: '편집본 내보내기', done: true },
 ]);
+function saveTodos() {
+  save('todos', todos);
+  renderBadge();
+}
+function renderBadge() {
+  const left = todos.filter(t => !t.done).length;
+  $('badge').textContent = left;
+  $('badge').hidden = !left;
+  document.querySelector('[data-show=todo]').ariaLabel = `To-do, 남은 할 일 ${left}개`;
+}
 function renderTodos() {
   $('todos').replaceChildren(...todos.map((todo, i) => {
     const box = el('input', { type: 'checkbox', checked: todo.done });
-    box.onchange = () => { todo.done = box.checked; save('todos', todos); };
+    box.onchange = () => { todo.done = box.checked; saveTodos(); };
     const del = el('button', { className: 'del', textContent: '×', ariaLabel: `${todo.text} 삭제` });
-    del.onclick = () => { todos.splice(i, 1); save('todos', todos); renderTodos(); $('add').focus(); };
+    del.onclick = () => { todos.splice(i, 1); saveTodos(); renderTodos(); $('add').focus(); };
     return el('li', {}, el('label', { title: todo.text }, box, el('span', { textContent: todo.text })), del);
   }));
 }
@@ -220,13 +536,26 @@ function addTodo() {
   $('todoInput').value = '';
   if (!text) return;
   todos.push({ text, done: false });
-  save('todos', todos);
+  saveTodos();
   renderTodos();
 }
 $('add').onclick = () => { $('todoForm').hidden = false; $('todoInput').focus(); };
 $('todoForm').onsubmit = e => { e.preventDefault(); addTodo(); };
-$('todoInput').onblur = () => { addTodo(); $('todoForm').hidden = true; };
+// 바로 닫으면 목록이 밀려 지금 누르고 있는 항목의 클릭이 사라지므로 조금 늦춘다
+$('todoInput').onblur = () => setTimeout(() => {
+  if (document.activeElement === $('todoInput')) return;
+  addTodo();
+  $('todoForm').hidden = true;
+}, 200);
+$('todoInput').onkeydown = e => {
+  if (e.key !== 'Escape' || e.isComposing) return;
+  e.preventDefault(); // 입력만 취소하고 임시 창은 닫지 않는다
+  $('todoInput').value = '';
+  $('add').focus();
+  $('todoForm').hidden = true;
+};
 renderTodos();
+renderBadge();
 
 // 일정
 function daysLeft(iso, now) {
@@ -237,12 +566,15 @@ console.assert(daysLeft('2027-01-04', new Date(2027, 0, 1, 23, 59)) === 3, 'days
 console.assert(daysLeft('2027-01-01', new Date(2026, 11, 31, 0, 0)) === 1, 'daysLeft: 연도 경계');
 
 function renderUpcoming(now) {
-  const rows = EVENTS.map(([iso, title]) => [iso, title, daysLeft(iso, now)]).filter(e => e[2] >= 0)
-    .map(([iso, title, left]) => el('li', {},
-      el('span', { textContent: iso.slice(5).replace('-', '.') }),
-      el('span', { textContent: title }),
-      el('span', { textContent: left ? `D-${left}` : 'D-DAY' })));
+  const coming = EVENTS.map(([iso, title, important]) => ({ iso, title, important, left: daysLeft(iso, now) })).filter(e => e.left >= 0);
+  const rows = coming.map(({ iso, title, left }) => el('li', {},
+    el('span', { textContent: iso.slice(5).replace('-', '.') }),
+    el('span', { textContent: title }),
+    el('span', { textContent: left ? `D-${left}` : 'D-DAY' })));
   $('upcoming').replaceChildren(...(rows.length ? rows : [el('li', { className: 'empty', textContent: '예정된 일정이 없어요' })]));
+  const soon = coming.some(e => e.important && e.left <= 3);
+  $('dot').hidden = !soon;
+  document.querySelector('[data-show=upcoming]').ariaLabel = soon ? 'Upcoming, 가까운 중요 일정 있음' : 'Upcoming';
 }
 
 // 시계: 날짜가 바뀌면 D-day도 다시 계산
@@ -255,10 +587,30 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-// 메모: 입력할 때마다 저장
+// 메모: 저장은 입력할 때마다, 알림은 입력이 멈춘 뒤 한 번만
+let memoTimer;
+function saveMemo(wait) {
+  const ok = save('memo', $('memo').value);
+  $('memoStatus').textContent = ok ? '' : '저장 실패';
+  clearTimeout(memoTimer);
+  if (ok) memoTimer = setTimeout(() => { $('memoStatus').textContent = '저장됨'; pop($('memoSave').firstElementChild); }, wait);
+}
 $('memo').value = load('memo', '로봇 손 동작 참고 영상 찾기');
-$('memo').oninput = $('memoSave').onclick = () => {
-  $('memoStatus').textContent = save('memo', $('memo').value) ? '저장됨' : '저장 실패';
+$('memo').oninput = () => saveMemo(500);
+$('memoSave').onclick = () => saveMemo(0);
+
+// 테마
+let theme = root.dataset.theme;
+function setTheme() {
+  root.dataset.theme = theme;
+  $('theme').ariaPressed = String(theme === 'dark');
+}
+setTheme();
+$('theme').onclick = () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  save('theme', theme);
+  if (still.matches || !document.startViewTransition) setTheme();
+  else document.startViewTransition(setTheme);
 };
 </script>
 </body>
