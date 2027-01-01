@@ -2,10 +2,8 @@
 // 같은 주소의 블로그 서비스 워커가 다른 캐시를 지우므로, 열 때마다 다시 채우고 이 캐시만 읽는다.
 // shortcut: 연결이 아주 느리면 저장본 대신 응답을 기다린다, 불편해지면 제한 시간을 둔다
 const CACHE = 'my-desk';
-const PHOTOS = ['robot-hand', 'night-street', 'film-camera', 'vinyl', 'guitarist', 'robot-dog'];
-const FILES = ['./', 'tokens.css', 'manifest.webmanifest',
-  ...['mac', 'cat', 'save', 'settings', 'icon-192'].map(name => `assets/${name}.png`),
-  ...PHOTOS.map(name => `assets/${name}.jpg`)];
+const FILES = ['./', 'tokens.css', 'rank.js', 'feed.json', 'manifest.webmanifest',
+  ...['mac', 'cat', 'save', 'settings', 'icon-192'].map(name => `assets/${name}.png`)];
 
 addEventListener('install', e => {
   skipWaiting();

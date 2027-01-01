@@ -1,0 +1,43 @@
+name: 피드 수집과 배포
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 3,9,14,21 * * *' # 한국 시각 12:30, 18:30, 23:30, 06:30
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 테스트
+        run: |
+          python3 scripts/test_collect.py
+          node --test scripts/test_rank.mjs
+      # 실패한 출처는 지난 결과를 쓰므로, 지금 사이트에 있는 피드에서 이어 간다
+      - name: 수집
+        run: |
+          curl -fsS --max-time 30 https://bamboostreet.github.io/personal_dashboard/feed.json -o live.json && mv live.json feed.json || rm -f live.json
+          python3 scripts/collect.py || echo '::warning::수집에 실패해 지난 피드를 그대로 배포합니다'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v5
